@@ -1,0 +1,33 @@
+{
+  "$id": "XRD://sample/geometry/csg/primitive/cube",
+  "title": "CSG primitive - cube",
+  "description": "All coordinates is in body's CS. Length unit is mm.",
+  "type": "object",
+  "required": ["type", "halfsize", "center", "orientation"],
+  "properties": {
+    "type": {"type": "string", "enum": ["cube"]},
+    "halfsize": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "center": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "orientation": {
+      "type": "object",
+      "required": ["precession", "nutation", "rotation"],
+      "properties": {
+        "precession": {"type": "number"},
+        "nutation": {"type": "number"},
+        "rotation": {"type": "number"},
+        "convention": {"type": "string", "default": "ZXZ"}
+      }
+    }
+  },
+  "additionalProperties": false
+}

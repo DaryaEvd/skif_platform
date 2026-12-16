@@ -1,0 +1,1536 @@
+﻿UNITY SCENE HIERARCHY
+=====================
+Scene: SampleScene
+
+- Main Camera
+  [Transform]
+  [Camera]
+  [AudioListener]
+  [UniversalAdditionalCameraData]
+  [OrbitCameraInputSystem]
+- Directional Light
+  [Transform]
+  [Light]
+  [UniversalAdditionalLightData]
+- Global Volume
+  [Transform]
+  [Volume]
+- Canvas
+  [RectTransform]
+  [Canvas]
+  [CanvasScaler]
+  [GraphicRaycaster]
+  - TopBar
+    [RectTransform]
+    [CanvasRenderer]
+    [Image]
+    - TitleText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+      - TMP SubMeshUI [LiberationSans SDF Material + LiberationSans SDF Atlas]
+        [RectTransform]
+        [LayoutElement]
+        [CanvasRenderer]
+        [TMP_SubMeshUI]
+    - SubtitleText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+      - TMP SubMeshUI [LiberationSans SDF Material + LiberationSans SDF Atlas]
+        [RectTransform]
+        [LayoutElement]
+        [CanvasRenderer]
+        [TMP_SubMeshUI]
+  - RightPanel
+    [RectTransform]
+    [CanvasRenderer]
+    [Image]
+    [ShutterStatusPanelUI]
+    - StatusTitle
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+      - TMP SubMeshUI [LiberationSans SDF Material + LiberationSans SDF Atlas]
+        [RectTransform]
+        [LayoutElement]
+        [CanvasRenderer]
+        [TMP_SubMeshUI]
+    - StateText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - OpenSensorText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - ClosedSensorText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - BlockedText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - FaultText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - MovingText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - VacuumText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - TemperatureText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+    - PressureText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+  - PartInfoPanel
+    [RectTransform]
+    [CanvasRenderer]
+    [Image]
+    - PartNameText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+      - TMP SubMeshUI [LiberationSans SDF Material + LiberationSans SDF Atlas]
+        [RectTransform]
+        [LayoutElement]
+        [CanvasRenderer]
+        [TMP_SubMeshUI]
+    - PartDescriptionText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+      - TMP SubMeshUI [LiberationSans SDF Material + LiberationSans SDF Atlas]
+        [RectTransform]
+        [LayoutElement]
+        [CanvasRenderer]
+        [TMP_SubMeshUI]
+  - BottomBar
+    [RectTransform]
+    [CanvasRenderer]
+    [Image]
+    - ControlButtons
+      [RectTransform]
+      [HorizontalLayoutGroup]
+      - OpenButton
+        [RectTransform]
+        [CanvasRenderer]
+        [Image]
+        [Button]
+        [LayoutElement]
+        - Text (TMP)
+          [RectTransform]
+          [CanvasRenderer]
+          [TextMeshProUGUI]
+      - CloseButton
+        [RectTransform]
+        [CanvasRenderer]
+        [Image]
+        [Button]
+        [LayoutElement]
+        - Text (TMP)
+          [RectTransform]
+          [CanvasRenderer]
+          [TextMeshProUGUI]
+      - BlockButton
+        [RectTransform]
+        [CanvasRenderer]
+        [Image]
+        [Button]
+        [LayoutElement]
+        - Text (TMP)
+          [RectTransform]
+          [CanvasRenderer]
+          [TextMeshProUGUI]
+      - FaultButton
+        [RectTransform]
+        [CanvasRenderer]
+        [Image]
+        [Button]
+        [LayoutElement]
+        - Text (TMP)
+          [RectTransform]
+          [CanvasRenderer]
+          [TextMeshProUGUI]
+      - ResetButton
+        [RectTransform]
+        [CanvasRenderer]
+        [Image]
+        [Button]
+        [LayoutElement]
+        - Text (TMP)
+          [RectTransform]
+          [CanvasRenderer]
+          [TextMeshProUGUI]
+    - ModeButtons
+      [RectTransform]
+      [HorizontalLayoutGroup]
+      - DecomposeButton
+        [RectTransform]
+        [CanvasRenderer]
+        [Image]
+        [Button]
+        [LayoutElement]
+        - Декомпозиция
+          [RectTransform]
+          [CanvasRenderer]
+          [TextMeshProUGUI]
+  - LogPanel
+    [RectTransform]
+    [CanvasRenderer]
+    [Image]
+    - StatusTitle
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+      - TMP SubMeshUI [LiberationSans SDF Material + LiberationSans SDF Atlas]
+        [RectTransform]
+        [LayoutElement]
+        [CanvasRenderer]
+        [TMP_SubMeshUI]
+    - EventLogText
+      [RectTransform]
+      [CanvasRenderer]
+      [TextMeshProUGUI]
+  - DecompositionUI
+    [RectTransform]
+    [ShutterDecompositionUI]
+- ShutterDecompositionRoot
+  [Transform]
+  [ShutterDecompositionController]
+  [ShutterPartSelector]
+- CameraTargets
+  [Transform]
+  - CameraTarget
+    [Transform]
+  - DecompositionFocusTarget
+    [Transform]
+- ShutterModeRoot
+  [Transform]
+  [ShutterModeController]
+- EventSystem
+  [Transform]
+  [EventSystem]
+  [InputSystemUIInputModule]
+- БЦКД.017.00.00.00.000
+  [Transform]
+  - БЦКД.010.03.00.00.007
+    [Transform]
+    [ExplodablePart]
+    [BoxCollider]
+    - БЦКД.010.03.00.00.001
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - БЦКД.010.03.00.00.002
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - БЦКД.010.03.00.00.003
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - БЦКД.010.03.01.00.004
+      [Transform]
+      - БЦКД.010.03.01.00.001
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - БЦКД.010.03.01.00.002
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - БЦКД.010.03.01.01.010
+        [Transform]
+        - БЦКД.010.03.01.01.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.01.01.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.01.01.003
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.01.01.004
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.01.01.005
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.01.01.011
+          [Transform]
+          - Шпонка 4x4x16 ГОСТ 23360-78.001
+            [Transform]
+            - Untitled.049
+              [Transform]
+              [MeshFilter]
+              [MeshRenderer]
+            - Untitled.051
+              [Transform]
+              [MeshFilter]
+              [MeshRenderer]
+        - Винт A.М5-6gx14 ГОСТ 1476-93.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.004
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.005
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.006
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.007
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.004
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.005
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.006
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.007
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx8 ГОСТ 11738-84
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.005
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.006
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.007
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.008
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.009
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.010
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М6-6gx35 ГОСТ 11738-84.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Гайка TRF-16X4.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Кольцо A10.50 ХГА ГОСТ 13942-86.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Маховик 100301-100*12.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Опора FF12.001
+          [Transform]
+          - Untitled.087
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.088
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.089
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.090
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.091
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.092
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.093
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.094
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.095
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.096
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.097
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.098
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.099
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+        - Опора FK12.001
+          [Transform]
+          - Untitled.052
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.053
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.054
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.055
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.056
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.057
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.058
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.059
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.060
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.061
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.062
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.063
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.064
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.065
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.066
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.067
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.068
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.069
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.070
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.071
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.072
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.073
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.074
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.075
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.076
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.077
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.078
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.079
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.080
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.081
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.082
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.083
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.084
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.085
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.086
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+        - Шайба 5 ГОСТ 6402-70
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Шайба A 6.37 ГОСТ 6958-78.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+      - Винт М6-6gx25 ГОСТ 11738-84
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx25 ГОСТ 11738-84.001
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx25 ГОСТ 11738-84.002
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx25 ГОСТ 11738-84.003
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Штифт 2.5x20.Хим. Окс. прм. ГОСТ 3128-70.002
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Штифт 2.5x20.Хим. Окс. прм. ГОСТ 3128-70.003
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Штифт 2.5x20.Хим. Окс. прм. ГОСТ 3128-70.004
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - БЦКД.010.03.02.00.003
+      [Transform]
+      - БЦКД.010.03.02.00.001
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - БЦКД.010.03.02.01.018
+        [Transform]
+        - БЦКД.010.03.02.01.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.01.004
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.01.007
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx8 ГОСТ 11738-84
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Шайба C.20.34 ГОСТ 11371-78
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+      - БЦКД.010.03.02.01.019
+        [Transform]
+        - БЦКД.010.03.02.01.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.01.005
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.01.008
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx8 ГОСТ 11738-84.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Шайба C.20.34 ГОСТ 11371-78.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+      - БЦКД.010.03.02.01.020
+        [Transform]
+        - БЦКД.010.03.02.01.003
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.01.006
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.01.009
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx8 ГОСТ 11738-84.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Шайба C.20.34 ГОСТ 11371-78.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+      - БЦКД.010.03.02.02.011
+        [Transform]
+        - БЦКД.010.03.02.02.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.02.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.02.003
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.02.004
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.02.005
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - БЦКД.010.03.02.02.012
+          [Transform]
+          - Шпонка 4x4x16 ГОСТ 23360-78
+            [Transform]
+            - Untitled.048
+              [Transform]
+              [MeshFilter]
+              [MeshRenderer]
+            - Untitled.050
+              [Transform]
+              [MeshFilter]
+              [MeshRenderer]
+        - Винт A.М5-6gx14 ГОСТ 1476-93
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx12 ГОСТ 11738-84.003
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М4-6gx25 ГОСТ 11738-84.003
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.001
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.002
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.003
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.004
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М5-6gx12 ГОСТ 11738-84.011
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Винт М6-6gx35 ГОСТ 11738-84
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Гайка TRF-16X4
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Кольцо A10.50 ХГА ГОСТ 13942-86
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Маховик 100301-100*12
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+        - Опора Hiwin FF12-C5.001
+          [Transform]
+          - Untitled
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.001
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.002
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.003
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.004
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.005
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.006
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.007
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.008
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.009
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.010
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.011
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.012
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+        - Опора Hiwin FK12-C5.001
+          [Transform]
+          - Untitled.013
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.014
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.015
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.016
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.017
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.018
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.019
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.020
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.021
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.022
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.023
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.024
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.025
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.026
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.027
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.028
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.029
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.030
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.031
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.032
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.033
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.034
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.035
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.036
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.037
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.038
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.039
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.040
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.041
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.042
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.043
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.044
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.045
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.046
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+          - Untitled.047
+            [Transform]
+            [MeshFilter]
+            [MeshRenderer]
+        - Шайба A 6.37 ГОСТ 6958-78
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+      - Винт М4-6gx16 ГОСТ 11738-84
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М4-6gx16 ГОСТ 11738-84.001
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М4-6gx16 ГОСТ 11738-84.008
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М4-6gx16 ГОСТ 11738-84.009
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М4-6gx16 ГОСТ 11738-84.010
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М4-6gx16 ГОСТ 11738-84.011
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.001
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.002
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.003
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.004
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.005
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.006
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Винт М6-6gx20 ГОСТ 11738-84.007
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Штифт 2.5x20.Хим. Окс. прм. ГОСТ 3128-70
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Штифт 2.5x20.Хим. Окс. прм. ГОСТ 3128-70.001
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.001
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.002
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.003
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.004
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.005
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.006
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.007
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx10 ГОСТ 11738-84.008
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.008
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.009
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.010
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.011
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.012
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.013
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.014
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.015
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.016
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.017
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.018
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.019
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx16 ГОСТ 11738-84.002
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx16 ГОСТ 11738-84.003
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx16 ГОСТ 11738-84.004
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx16 ГОСТ 11738-84.005
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx16 ГОСТ 11738-84.006
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx16 ГОСТ 11738-84.007
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М5-6gx16 ГОСТ 11738-84
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М5-6gx16 ГОСТ 11738-84.001
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М5-6gx16 ГОСТ 11738-84.002
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М5-6gx16 ГОСТ 11738-84.003
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Модуль опорный HSAC GHH15CA.003
+      [Transform]
+      - Untitled.105
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.108
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.111
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.114
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.117
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.120
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.123
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Модуль опорный HSAC GHH15CA.004
+      [Transform]
+      - Untitled.106
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.109
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.112
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.115
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.118
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.121
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.124
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Модуль опорный HSAC GHH15CA.005
+      [Transform]
+      - Untitled.107
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.110
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.113
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.116
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.119
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.122
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.125
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Рельсовая направляющая HSAC GHR15 110.001
+      [Transform]
+      - Untitled.100
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.101
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.102
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Рельсовая направляющая HSAC GHR15 250.001
+      [Transform]
+      - Untitled.103
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.104
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Untitled.153
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Untitled.154
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Untitled.155
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+  - БЦКД.010.04.00.00.007
+    [Transform]
+    [ExplodablePart]
+    [BoxCollider]
+    - БЦКД.010.04.00.00.001
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - БЦКД.010.04.00.00.002
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - БЦКД.010.04.00.00.003
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - БЦКД.010.04.00.00.008
+      [Transform]
+      - Untitled.126
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.127
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.020
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.021
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.022
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.023
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.024
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Винт М4-6gx12 ГОСТ 11738-84.025
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Шайба 4 ГОСТ 6402-70
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Шайба 4 ГОСТ 6402-70.001
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Шайба 4 ГОСТ 6402-70.002
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Шайба 4 ГОСТ 6402-70.003
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Шайба 4 ГОСТ 6402-70.004
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+    - Шайба 4 ГОСТ 6402-70.005
+      [Transform]
+      [MeshFilter]
+      [MeshRenderer]
+  - БЦКД.017.00.00.00.001
+    [Transform]
+    - BladeAssembly
+      [Transform]
+      [BladeController]
+      [ShutterStateMachine]
+      [ShutterCoordinator]
+      [StubShutterSignalSource]
+      [ShutterEventLog]
+      - BladeClosed
+        [Transform]
+      - BladeOpen
+        [Transform]
+      - BladeMover
+        [Transform]
+        [ExplodablePart]
+        [BoxCollider]
+        - Blade
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+          [MeshCollider]
+        - Cylinder
+          [Transform]
+          [MeshFilter]
+          [MeshRenderer]
+          [CapsuleCollider]
+          [MeshCollider]
+    - BeamRoot
+      [Transform]
+      [BeamOccluder]
+      - BeamBefore
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+        [CapsuleCollider]
+      - BeamAfter
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+        [CapsuleCollider]
+      - AfterStart
+        [Transform]
+      - AfterEnd
+        [Transform]
+    - Core
+      [Transform]
+      [ExplodablePart]
+      [BoxCollider]
+      - Untitled.129
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.132
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.133
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.135
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.137
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.139
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.140
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.141
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.144
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.145
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.146
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.147
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.148
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.149
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.150
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.151
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.152
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.156
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Pneumatic distributor
+      [Transform]
+      [ExplodablePart]
+      [BoxCollider]
+      - Untitled.138
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.136
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.130
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.134
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Check valve
+      [Transform]
+      [ExplodablePart]
+      [BoxCollider]
+      - Untitled.131
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - Air treatment unit
+      [Transform]
+      [ExplodablePart]
+      [BoxCollider]
+      - Untitled.142
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+      - Untitled.143
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]
+    - FittingsAndTubes
+      [Transform]
+      [ExplodablePart]
+      [BoxCollider]
+      - Untitled.128
+        [Transform]
+        [MeshFilter]
+        [MeshRenderer]

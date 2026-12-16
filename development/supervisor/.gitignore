@@ -39,3 +39,19 @@ out/
 # Local model API test results (kept on disk, not committed)
 /test-results/
 /experiment-data/
+
+# Unity-generated caches and local state (preserve Assets and their .meta files).
+/models/**/[Ll]ibrary/
+/models/**/[Tt]emp/
+/models/**/[Ll]ogs/
+/models/**/[Oo]bj/
+/models/**/UserSettings/
+/models/**/MemoryCaptures/
+/models/**/Recordings/
+/models/**/__pycache__/
+/models/**/*.pyc
+
+# Do not ignore *.obj: Assets contain source geometry in this format.
+# Do not add broad build-artifact rules here yet: Dockerfiles consume
+# build_data/, build/, Builds/ModelApi/ and mybuild/. Keep their delivery
+# explicit until a versioned artifact-download or CI build stage exists.

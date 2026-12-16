@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7879808089949729158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1611578428502960441}
+  - component: {fileID: 8531555215117503695}
+  - component: {fileID: 7441469104798864713}
+  - component: {fileID: 2402549262005101186}
+  - component: {fileID: 6448099399833790598}
+  - component: {fileID: 451603699718073748}
+  - component: {fileID: 3401478442719261543}
+  - component: {fileID: 1501426477198582382}
+  m_Layer: 0
+  m_Name: Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1611578428502960441
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 477.69348, y: -0.00002, z: 389.47498}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8531555215117503695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59166032d4dcf454d8fd1b67241a4c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectionManager
+  targetCamera: {fileID: 0}
+  sceneRoot: {fileID: 0}
+  selectionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  inputEnabled: 1
+--- !u!114 &7441469104798864713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8566c8a5efcb294ca25d0352cfc8991, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttributePanelController
+  selectionManager: {fileID: 8531555215117503695}
+  titleText: {fileID: 0}
+  categoryText: {fileID: 0}
+  stateText: {fileID: 0}
+  descriptionText: {fileID: 0}
+  parametersText: {fileID: 0}
+  relationsText: {fileID: 0}
+--- !u!114 &2402549262005101186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c28cf9f76b1b2d4089aa09978c7739c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecompositionManager
+  root: {fileID: 0}
+  selectionManager: {fileID: 8531555215117503695}
+  targetCamera: {fileID: 0}
+  explodeFactor: 0.8
+  minExplodeOffset: 0.2
+  extraSpacing: 0.15
+  moveSpeed: 3
+  rotateBackSpeed: 180
+--- !u!114 &6448099399833790598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621b33ec5a97e904c9b7e11903ca6ce4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectManipulator
+  selectionManager: {fileID: 8531555215117503695}
+  decompositionManager: {fileID: 2402549262005101186}
+  inputEnabled: 1
+  rotateSensitivity: 4
+--- !u!114 &451603699718073748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da53d564f0fbe44e9fd8e3be52908da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneCameraController
+  targetCamera: {fileID: 0}
+  sceneRoot: {fileID: 0}
+  selectionManager: {fileID: 8531555215117503695}
+  autoFocusSelection: 1
+  orbitSpeed: 4
+  panSpeed: 0.02
+  zoomSpeed: 10
+  smooth: 8
+  minDistance: 0.2
+  maxDistance: 100
+  focusPadding: 1.4
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  cameraCollisionRadius: 0.12
+  collisionPadding: 0.08
+  selectedBoundsPadding: 0.06
+--- !u!114 &3401478442719261543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b688ecd8c265014ab8834d50c6d0793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisibilityManager
+  root: {fileID: 0}
+  selectionManager: {fileID: 8531555215117503695}
+--- !u!114 &1501426477198582382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7879808089949729158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 241f8955b398e6e4dacddc7c3c6d38c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenarioManager
+  scenarioText: {fileID: 0}
+  selectionManager: {fileID: 8531555215117503695}
+  decompositionManager: {fileID: 2402549262005101186}
+  objectManipulator: {fileID: 6448099399833790598}
+  cameraController: {fileID: 451603699718073748}

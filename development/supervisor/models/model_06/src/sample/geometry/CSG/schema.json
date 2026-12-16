@@ -1,0 +1,26 @@
+{
+  "$id": "XRD://sample/geometry/csg",
+  "title": "CSG tree configuration",
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["type", "left", "right"],
+      "properties": {
+        "type": {"type": "string", "enum": ["union", "intersection", "difference"]},
+        "left": {"$ref": "#/$defs/node"},
+        "right": {"$ref": "#/$defs/node"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "type": {"type": "string", "enum": ["CSG"]},
+    "elements_tree": {
+      "oneOf": [
+        {"$ref": "sample:://geometry/csg/primitive"},
+        {"$ref": "#/$defs/node"}
+      ]
+    } 
+  },
+  "additionalProperties": false
+}
