@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:cpp-output",
+  "type": "object",
+  "properties": {
+    "image_CSR": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "const": 981
+        },
+        "height": {
+          "const": 1043
+        },
+        "max_val": {
+          "const": 1048575
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1042
+          }
+        },
+        "cols": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 980
+          }
+        },
+        "vals": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048575
+          }
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "max_val",
+        "rows",
+        "cols",
+        "vals"
+      ],
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "type": "number"
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "threads_number": {
+      "const": 1
+    },
+    "equipment": {
+      "type": "object"
+    },
+    "exposure_time": {
+      "type": "number"
+    },
+    "calculation_duration": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "image_CSR",
+    "timestamp",
+    "random_seed",
+    "threads_number",
+    "equipment",
+    "exposure_time",
+    "calculation_duration"
+  ],
+  "additionalProperties": true
+}

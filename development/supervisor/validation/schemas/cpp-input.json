@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:cpp-input",
+  "type": "object",
+  "properties": {
+    "timestamp": {
+      "type": "number"
+    },
+    "random_seed": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "threads_num": {
+      "const": 1
+    },
+    "output_type": {
+      "const": "image"
+    },
+    "exposure_time": {
+      "type": "number",
+      "minimum": 0
+    },
+    "equipment": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "slit"
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "orientation": {
+              "type": "object",
+              "properties": {
+                "precession": {
+                  "type": "number"
+                },
+                "nutation": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "convention": {
+                  "const": "ZXZ"
+                }
+              },
+              "required": [
+                "precession",
+                "nutation",
+                "rotation"
+              ],
+              "additionalProperties": false
+            },
+            "horizontal_range": {
+              "$ref": "urn:skif:range"
+            },
+            "vertical_range": {
+              "$ref": "urn:skif:range"
+            },
+            "direction_divergence": {
+              "type": "number"
+            },
+            "energy": {
+              "type": "object",
+              "properties": {
+                "mean": {
+                  "type": "number"
+                },
+                "std": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "mean",
+                "std"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "center",
+            "orientation",
+            "horizontal_range",
+            "vertical_range",
+            "direction_divergence",
+            "energy"
+          ],
+          "additionalProperties": false
+        },
+        "sample": {
+          "type": "object",
+          "properties": {
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "orientation": {
+              "type": "object",
+              "properties": {
+                "precession": {
+                  "type": "number"
+                },
+                "nutation": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "convention": {
+                  "const": "ZXZ"
+                }
+              },
+              "required": [
+                "precession",
+                "nutation",
+                "rotation"
+              ],
+              "additionalProperties": false
+            },
+            "geometry": {
+              "type": "object"
+            },
+            "material": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "center",
+            "orientation",
+            "geometry",
+            "material"
+          ],
+          "additionalProperties": false
+        },
+        "detector": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pilatus3r1m"
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "orientation": {
+              "type": "object",
+              "properties": {
+                "precession": {
+                  "type": "number"
+                },
+                "nutation": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "convention": {
+                  "const": "ZXZ"
+                }
+              },
+              "required": [
+                "precession",
+                "nutation",
+                "rotation"
+              ],
+              "additionalProperties": false
+            },
+            "energy_threshold": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "center",
+            "orientation",
+            "energy_threshold"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "source",
+        "sample",
+        "detector"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "timestamp",
+    "random_seed",
+    "threads_num",
+    "output_type",
+    "exposure_time",
+    "equipment"
+  ],
+  "additionalProperties": false
+}

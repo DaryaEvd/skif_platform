@@ -1,0 +1,48 @@
+{
+  "$id": "XRD://source/slit",
+  "title": "Slit source configuration",
+  "description": "Length unit - mm, Energy unit - keV",
+  "$defs": {
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"},
+      "description": "[min, max], min < max"
+    }
+  },
+  "required": ["type", "horizontal_range", "vertival_range", "energy", "center", "orientation"],
+  "properties": {
+    "type": {"type": "string", "enum": ["slit"]},
+    "horizontal_range": {"$ref": "#/$defs/range"}, 
+    "vertival_range": {"$ref": "#/$defs/range"},
+    "energy": {
+      "type": "object",
+      "required": ["mean", "std"],
+      "properties": {
+        "mean": {"type": "number", "minimum": 3.5, "maximum": 35},
+        "std": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "direction_divergence": {"type": "number", "minimum": 0, "default": 0},
+    "center": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "orientation": {
+      "type": "object",
+      "required": ["precession", "nutation", "rotation"],
+      "properties": {
+        "precession": {"type": "number"},
+        "nutation": {"type": "number"},
+        "rotation": {"type": "number"},
+        "convention": {"type": "string", "default": "ZXZ"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

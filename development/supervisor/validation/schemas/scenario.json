@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:scenario",
+  "type": "object",
+  "properties": {
+    "scenarioId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarioVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "enum": [
+        "integration",
+        "integration-demo",
+        "scientific"
+      ]
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modelId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "registrationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "inputs": {
+            "type": "object"
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "nodeId",
+          "modelId",
+          "inputs",
+          "parameters"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edgeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourcePort": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetPort": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transformation": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "readiness": {
+            "const": "SUCCEEDED"
+          },
+          "freshness": {
+            "const": "same_run"
+          },
+          "constraints": {
+            "type": "object"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dimension": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coordinates": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "axis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "value",
+              "configuration",
+              "range"
+            ]
+          }
+        },
+        "required": [
+          "edgeId",
+          "source",
+          "sourcePort",
+          "target",
+          "targetPort",
+          "transformation",
+          "readiness",
+          "freshness",
+          "constraints",
+          "unit",
+          "dimension",
+          "coordinates",
+          "axis",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requiredChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "synchronization": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "one_shot"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "order"
+      ],
+      "additionalProperties": false
+    },
+    "finalCriteria": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allowZero": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nodes",
+        "allowZero"
+      ],
+      "additionalProperties": false
+    },
+    "expectedEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "applicability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "sourceRange": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "targetRange": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "factor": {
+            "type": "number"
+          },
+          "scope": {
+            "enum": [
+              "value",
+              "configuration",
+              "range"
+            ]
+          },
+          "reachable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value",
+          "sourceRange",
+          "targetRange",
+          "factor",
+          "scope",
+          "reachable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidenceOverrides": {
+      "type": "object"
+    },
+    "scientificEvidence": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "scenarioId",
+    "scenarioVersion",
+    "profile",
+    "nodes",
+    "edges",
+    "requiredChecks",
+    "synchronization",
+    "finalCriteria",
+    "expectedEvidence",
+    "assumptions",
+    "applicability",
+    "evidenceOverrides",
+    "scientificEvidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+{
+  "name": "beam_sides_to_vertical_range",
+  "version": "1.0.0",
+  "inputUnit": "m",
+  "outputUnit": "mm",
+  "inputQuantity": "length",
+  "outputQuantity": "length",
+  "operation": "[-lower * 1000, upper * 1000]",
+  "conditions": [],
+  "examples": [
+    {
+      "input": {
+        "left": 0.002,
+        "right": 0.003,
+        "lower": 0.001,
+        "upper": 0.002
+      },
+      "output": [
+        -1,
+        2
+      ]
+    }
+  ]
+}

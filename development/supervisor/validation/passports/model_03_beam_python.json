@@ -1,0 +1,92 @@
+{
+  "passportVersion": "1.0.0",
+  "modelId": "model_03_beam_python",
+  "modelVersion": null,
+  "modelName": "model_03_beam_python",
+  "purpose": "Техническая проверка одноразового вычисления в объявленной конфигурации",
+  "implementation": "Python double: только SetSides и RecalculateDerivedValues; не Unity",
+  "artifact": {
+    "kind": "python",
+    "path": "validation_demo/chain.py",
+    "source": "models/model_03/monochromatic-beam-slit-block/Assets/Scripts/model/BeamModel.cs"
+  },
+  "artifactDigest": null,
+  "execution": {
+    "mode": "one_shot",
+    "transport": "function",
+    "requiredOperations": [
+      "initialize",
+      "run",
+      "result",
+      "close"
+    ]
+  },
+  "ports": {
+    "request": {
+      "id": "request",
+      "direction": "input",
+      "dataType": "object",
+      "schemaRef": "urn:skif:beam-input",
+      "jsonPath": "/",
+      "quantity": null,
+      "unit": "mm",
+      "dimension": "length",
+      "range": null,
+      "coordinates": null,
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    },
+    "beam": {
+      "id": "beam",
+      "direction": "output",
+      "dataType": "object",
+      "schemaRef": "urn:skif:beam-output",
+      "jsonPath": "/",
+      "quantity": null,
+      "unit": "m",
+      "dimension": "length",
+      "range": null,
+      "coordinates": "beam-local",
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    }
+  },
+  "applicability": {
+    "scope": "tested_configuration",
+    "physicalRange": null
+  },
+  "limitations": [
+    "Физическая адекватность не доказана",
+    "Обобщение на неизвестные диапазоны запрещено",
+    "Нет моторов, сцены, ограничителей, динамики; float64 вместо float32"
+  ],
+  "observability": [
+    "runId",
+    "request",
+    "result",
+    "artifactDigest"
+  ],
+  "repeatability": {
+    "metric": "exact_output",
+    "tolerance": 0
+  },
+  "requiredChecks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "fixtures": [],
+  "scientificEvidence": null
+}

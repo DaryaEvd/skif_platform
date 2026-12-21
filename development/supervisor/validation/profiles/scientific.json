@@ -1,0 +1,40 @@
+{
+  "profile": "scientific",
+  "version": "1.0.0",
+  "generalChecks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "scenarioChecks": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+  ],
+  "requiresScientificEvidence": true,
+  "allowCoordinateAssumptions": false,
+  "contract": "cli-demo",
+  "limitations": [],
+  "scope": "Научная оценка демонстрационного CLI; нормативные расхождения сохраняются отдельно"
+}

@@ -1,0 +1,29 @@
+{
+  "$id": "XRD://detector/pilatus3r1m",
+  "title": "Configuration for Pilatus3R1M detector",
+  "type": "object",
+  "description": "CS, Length unit - mm, Energy Unit - keV, Angles Unit - rad.",
+  "required": ["type", "energy_threshold", "center", "orientation"],
+  "properties": {
+    "type": {"type": "string", "enum": ["pilatus3r1m"]},
+    "energy_threshold": {"type": "number", "minimum": 2.7, "maximum": 18},
+    "center": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "orientation": {
+      "type": "object",
+      "required": ["precession", "nutation", "rotation"],
+      "properties": {
+        "precession": {"type": "number"},
+        "nutation": {"type": "number"},
+        "rotation": {"type": "number"},
+        "convention": {"type": "string", "default": "ZXZ"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

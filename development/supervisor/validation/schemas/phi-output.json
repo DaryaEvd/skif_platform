@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:phi-output",
+  "type": "object",
+  "properties": {
+    "angleDeg": {
+      "type": "number"
+    },
+    "speedDegPerSec": {
+      "type": "number"
+    },
+    "accumulatedRotationDeg": {
+      "type": "number"
+    },
+    "remainingAngleDeg": {
+      "type": "number"
+    },
+    "orientationErrorDeg": {
+      "type": "number"
+    },
+    "toleranceDeg": {
+      "type": "number"
+    },
+    "modelElapsedSeconds": {
+      "type": "number"
+    },
+    "realElapsedSeconds": {
+      "type": "number"
+    },
+    "initialLocalOrientation": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "additionalProperties": false
+    },
+    "finalLocalOrientation": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "angleDeg",
+    "speedDegPerSec",
+    "accumulatedRotationDeg",
+    "remainingAngleDeg",
+    "orientationErrorDeg",
+    "toleranceDeg",
+    "modelElapsedSeconds",
+    "realElapsedSeconds",
+    "initialLocalOrientation",
+    "finalLocalOrientation"
+  ],
+  "additionalProperties": false
+}

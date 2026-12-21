@@ -1,0 +1,29 @@
+{
+  "$id": "XRD://sample",
+  "title": "Sample object configuration",
+  "descriptioin": "Describes not only orientation and place, but also material and specific geometry. Advice: don't implement it too hard.",
+  "type": "object",
+  "required": ["center", "orientation", "geometry", "material"],
+  "properties": {
+    "center": {
+      "type": "array",
+      "minItems": 3,
+      "maxitems": 3,
+      "items": {"type": "number"}
+    },
+    "orientation": {
+      "type": "object",
+      "required": ["precession", "nutation", "rotation"],
+      "properties": {
+        "precession": {"type": "number"},
+        "nutation": {"type": "number"},
+        "rotation": {"type": "number"},
+        "convention": {"type": "string", "default": "ZXZ"}
+      },
+      "additionalProperties": false
+    },
+    "geometry": {"$ref": "XRD://sample/geometry"},
+    "material": {"$ref": "XRD://sample/material"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+{
+  "$id": "XRD://source",
+  "title": "Photon source configuration",
+  "description": "Defines a specific type of photon source model.",
+  "type": "object",
+  "oneOf": [
+    {"$ref": "XRD://source/slit"}
+  ],
+  "additionalProperties": false
+}

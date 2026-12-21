@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:phi-input",
+  "type": "object",
+  "properties": {
+    "angleDeg": {
+      "type": "number",
+      "exclusiveMinimum": 0.01,
+      "maximum": 360
+    },
+    "speedDegPerSec": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 36
+    }
+  },
+  "required": [
+    "angleDeg",
+    "speedDegPerSec"
+  ],
+  "additionalProperties": false
+}

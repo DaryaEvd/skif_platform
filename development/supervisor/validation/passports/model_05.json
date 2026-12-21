@@ -1,0 +1,95 @@
+{
+  "passportVersion": "1.0.0",
+  "modelId": "model_05",
+  "modelVersion": null,
+  "modelName": "model_05",
+  "purpose": "Техническая проверка одноразового вычисления в объявленной конфигурации",
+  "implementation": "Unity Linux Dedicated Server в Docker",
+  "artifact": {
+    "kind": "docker",
+    "path": "skif-model-05:local",
+    "source": "models/model_05/Assets/Object/Script/UnityModelApi.cs"
+  },
+  "artifactDigest": null,
+  "execution": {
+    "mode": "one_shot",
+    "transport": "HTTP",
+    "requiredOperations": [
+      "initialize",
+      "run",
+      "result",
+      "close"
+    ]
+  },
+  "ports": {
+    "request": {
+      "id": "request",
+      "direction": "input",
+      "dataType": "object",
+      "schemaRef": "urn:skif:phi-input",
+      "jsonPath": "/",
+      "quantity": null,
+      "unit": null,
+      "dimension": null,
+      "range": null,
+      "coordinates": null,
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    },
+    "phi": {
+      "id": "phi",
+      "direction": "output",
+      "dataType": "number",
+      "schemaRef": "urn:skif:number",
+      "jsonPath": "/accumulatedRotationDeg",
+      "quantity": null,
+      "unit": "deg",
+      "dimension": "angle",
+      "range": [
+        0.01,
+        360
+      ],
+      "coordinates": "phi-local",
+      "axis": "X",
+      "required": true,
+      "freshness": "same_run"
+    }
+  },
+  "applicability": {
+    "scope": "tested_configuration",
+    "physicalRange": null
+  },
+  "limitations": [
+    "Физическая адекватность не доказана",
+    "Обобщение на неизвестные диапазоны запрещено"
+  ],
+  "observability": [
+    "runId",
+    "request",
+    "result",
+    "artifactDigest"
+  ],
+  "repeatability": {
+    "metric": "angle_and_quaternion_degrees",
+    "tolerance": 0.01,
+    "runs": 3
+  },
+  "requiredChecks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "fixtures": [],
+  "scientificEvidence": null
+}

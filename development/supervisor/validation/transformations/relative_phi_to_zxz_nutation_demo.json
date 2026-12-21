@@ -1,0 +1,23 @@
+{
+  "name": "relative_phi_to_zxz_nutation_demo",
+  "version": "1.0.0",
+  "inputUnit": "deg",
+  "outputUnit": "rad",
+  "inputQuantity": "angle",
+  "outputQuantity": "angle",
+  "operation": "x * pi / 180",
+  "conditions": [
+    "local_X_aligned",
+    "positive_sign_aligned",
+    "initial_bases_assumed",
+    "other_angles_zero",
+    "relative_rotation",
+    "ZXZ"
+  ],
+  "examples": [
+    {
+      "input": 180,
+      "output": 3.141592653589793
+    }
+  ]
+}

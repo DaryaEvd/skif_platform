@@ -58,7 +58,17 @@ class Bench:
         row=self.report['checks'][key]
         try:
             detail=fn()
-            row.update(status='PASS',category='verified',detail=detail or 'Confirmed by real HTTP responses')
+            row.update(status='PASS',category='verified',detail=detail or {
+                'T01':'HTTP 200: modelId=model_05, ready=true',
+                'T02':'Запрошено 45° при 15°/с: HTTP 202, затем SUCCEEDED',
+                'T03':'HTTP 200: RUNNING, промежуточный угол строго между 0° и 45°',
+                'T04':'До завершения результата нет: HTTP 409 RESULT_NOT_READY',
+                'T06':'Повтор runId с углом 46°: HTTP 409 RUN_ID_CONFLICT',
+                'T07':'Другой runId в занятом экземпляре: HTTP 409 CONTAINER_ALREADY_USED',
+                'T08':'Углы -1, 0, 0.01, 361, строка и null: HTTP 422 INVALID_PARAMETERS; экземпляр остаётся готовым. Диапазон (0.01; 360]',
+                'T09':'Скорости -1, 0, 37, строка и null: HTTP 422 INVALID_PARAMETERS; диапазон (0; 36]',
+                'T10':'Движение реально началось, затем CANCELLED; ориентация остановлена, результат недоступен'
+            }.get(key,'См. первичные HTTP-ответы и критерий проверки'))
         except AssertionError as e:
             row.update(status='FAIL',category='contract_violation',detail=str(e))
         except Exception as e:
@@ -69,7 +79,7 @@ class Bench:
         runs=folder/'runs'; runs.mkdir()
         name='skif-model-05-test-'+uuid.uuid4().hex[:12]
         started=time.monotonic(); cid=None
-        info=dict(label=label,containerName=name,modelVersion=self.manifest['unityVersion'],buildId=self.manifest['buildId'],imageId=self.image)
+        info=dict(label=label,containerName=name,modelVersion='content-'+self.image.removeprefix('sha256:')[:16],unityVersion=self.manifest['unityVersion'],buildId=self.manifest['buildId'],imageId=self.image)
         self.report['runs'].append(info)
         try:
             cid=docker('run','-d','--name',name,'--label','skif.model=model_05','-p','127.0.0.1::8080',
@@ -176,7 +186,16 @@ class Bench:
                 def early():
                     c,s,_=call(path+'/result'); require(c==409 and s['error']['code']=='RESULT_NOT_READY','early result unavailable')
                 self.check('T04',early)
-                self.check('T05',lambda:require(call('runs',req)[0]==200,'idempotent POST'))
+                def idempotent():
+                    before=call(path)[1]
+                    c,after,_=call('runs',req)
+                    require(c==200 and before['runId']==after['runId']==rid,'idempotent runId')
+                    require(before['acceptedAt']==after['acceptedAt'] and before['startedAt']==after['startedAt'],'no second acceptance/start')
+                    require(after['snapshot']['modelElapsedSeconds']>=before['snapshot']['modelElapsedSeconds'],'no clock reset')
+                    require(after['snapshot']['accumulatedRotationDeg']>=before['snapshot']['accumulatedRotationDeg'],'no movement reset')
+                    save(folder/'idempotence.json',dict(before=before,after=after))
+                    return 'Сохранены runId и времена принятия/старта; угол и модельные часы не сброшены'
+                self.check('T05',idempotent)
                 def conflict():
                     c,s,_=call('runs',self.request(rid,46)); require(c==409 and s['error']['code']=='RUN_ID_CONFLICT','conflict 409')
                 self.check('T06',conflict)
@@ -187,11 +206,23 @@ class Bench:
             if index==1: self.check('T02',lambda:require(state['status']=='SUCCEEDED','45 degree run reaches SUCCEEDED'))
             require(state['status']=='SUCCEEDED', '45 degree run did not succeed: '+str(state))
             result=self.validate_result(call,path,folder,req,state)
+            if index==1 and self.report['checks']['T05']['status']=='PASS':
+                def final_idempotence():
+                    logs=json.loads((folder/'logs.json').read_text())
+                    publications=json.loads((folder/'publications.json').read_text())
+                    require(sum('Calculation accepted' in x['message'] for x in logs)==1,'exactly one acceptance event')
+                    require(sum('Relative Phi started' in x['message'] for x in logs)==1,'exactly one start event')
+                    values=[x['values'] for x in publications]
+                    require(all(b['modelElapsedSeconds']>=a['modelElapsedSeconds'] and b['accumulatedRotationDeg']>=a['accumulatedRotationDeg'] for a,b in zip(values,values[1:])),'continuous publication history')
+                    c,repeated,_=call('runs',req)
+                    require(c==200 and repeated['status']=='SUCCEEDED' and repeated['startedAt']==state['startedAt'],'no restart after completion')
+                    return 'В логах одно принятие и один старт; публикации монотонны; повтор после завершения не запускает движение'
+                self.check('T05',final_idempotence)
             require(qerror(quat(result['initialLocalOrientation']),quat(ready[1]['sceneInitialLocalOrientation']))<1e-5, 'initial scene orientation preserved')
             used=call('readiness')
             require(used[0]==503 and used[1]['reason']=='CONTAINER_ALREADY_USED', 'one run per instance even after completion')
             self.results.append(result)
-            if index==1: self.check('T11',lambda:'Identity, bytes, quaternions, fields, publications and logs verified')
+            if index==1: self.check('T11',lambda:'Проверены runId, SHA-256 исходных байтов, кватернионы, полнота результата, публикации и логи')
     def invalid(self):
         with self.instance('invalid') as (call,folder,info,ready):
             def cases(field,values):

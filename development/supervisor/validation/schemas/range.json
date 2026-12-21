@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:range",
+  "type": "array",
+  "items": {
+    "type": "number"
+  },
+  "minItems": 2,
+  "maxItems": 2
+}

@@ -1,0 +1,16 @@
+{
+  "name": "identity",
+  "version": "1.0.0",
+  "inputUnit": null,
+  "outputUnit": null,
+  "inputQuantity": null,
+  "outputQuantity": null,
+  "operation": "x",
+  "conditions": [],
+  "examples": [
+    {
+      "input": 2,
+      "output": 2
+    }
+  ]
+}
