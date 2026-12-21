@@ -1,0 +1,14 @@
+{
+  "profile":"integration-demo-v1",
+  "modelId":"model_06",
+  "mode":"one_shot",
+  "source":"slit-python-v1",
+  "target":"equipment.source.horizontal_range",
+  "targetUnit":"mm",
+  "bladePositions":[-0.002,0.002],
+  "cases":[
+    {"id":"S1","label":"Перевод м → мм","unit":"m","factor":1000,"expected":"PASS"},
+    {"id":"S2","label":"Пропущен перевод единиц","unit":"m","factor":1,"expected":"FAIL"},
+    {"id":"S3","label":"Единица неизвестна","unit":null,"factor":1000,"expected":"UNKNOWN"}
+  ]
+}

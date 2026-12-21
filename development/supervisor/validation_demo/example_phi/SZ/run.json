@@ -1,0 +1,22 @@
+{
+  "runId": "8db97e5b-a45f-40ef-91d8-a8bd685e275e",
+  "recordedAt": "2026-12-20T15:32:37.812432+00:00",
+  "id": "SZ",
+  "checks": {
+    "exit_zero": true,
+    "fresh_file": true,
+    "no_error": true,
+    "echo": true,
+    "pixel_arrays": true
+  },
+  "inputHash": "c544809146751589f602dd3ca20f7d96467606ffc6396a2a08c8579d277590de",
+  "exit": 0,
+  "outputHash": "673326b5b719b851e33b8f227d49b6c1f8d2d51dfe6885bc6496bf378b5a4b97",
+  "error": null,
+  "timestamp": 2.380952380952381e-06,
+  "total": 6810,
+  "pixels": 233,
+  "imageHash": "fcc87574a768c233f8581a75981da8723f5b248b389c63c41d31da8088ad3cf7",
+  "seconds": 0.06479,
+  "status": "PASS"
+}

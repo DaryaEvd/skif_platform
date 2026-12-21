@@ -1,0 +1,138 @@
+{
+  "calculation_duration": 0.01592225,
+  "equipment": {
+    "detector": {
+      "center": [
+        0,
+        100,
+        0
+      ],
+      "energy_threshold": 4,
+      "orientation": {
+        "nutation": 0,
+        "precession": 0,
+        "rotation": 0
+      },
+      "type": "pilatus3r1m"
+    },
+    "sample": {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "geometry": {
+        "elements_tree": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.25,
+          "type": "sphere"
+        },
+        "type": "CSG"
+      },
+      "material": {
+        "cross_sections": [
+          [
+            0.001,
+            0.1,
+            0.1,
+            1
+          ],
+          [
+            0.04,
+            0.1,
+            0.1,
+            1
+          ]
+        ],
+        "density": 1,
+        "type": "continuum"
+      },
+      "orientation": {
+        "nutation": 0,
+        "precession": 0,
+        "rotation": 0
+      }
+    },
+    "source": {
+      "center": [
+        0,
+        -100,
+        0
+      ],
+      "direction_divergence": 0,
+      "energy": {
+        "mean": 8,
+        "std": 0.1
+      },
+      "horizontal_range": [
+        -0.002,
+        0.002
+      ],
+      "orientation": {
+        "nutation": 0,
+        "precession": 0,
+        "rotation": 0
+      },
+      "type": "slit",
+      "vertical_range": [
+        -1,
+        1
+      ]
+    }
+  },
+  "exposure_time": 1e-08,
+  "image_CSR": {
+    "cols": [
+      932,
+      859,
+      749,
+      746,
+      542,
+      689,
+      706,
+      709,
+      741,
+      772,
+      774,
+      818
+    ],
+    "height": 1043,
+    "max_val": 1048575,
+    "rows": [
+      1,
+      219,
+      393,
+      396,
+      515,
+      593,
+      608,
+      611,
+      641,
+      678,
+      679,
+      745
+    ],
+    "vals": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "width": 981
+  },
+  "random_seed": 42,
+  "threads_number": 1,
+  "timestamp": 2.380952380952381e-06
+}

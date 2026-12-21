@@ -187,7 +187,7 @@ public sealed class UnityModelApi : MonoBehaviour
         string method=c.Request.HttpMethod,path=c.Request.Url.AbsolutePath;
         if (method=="GET" && path=="/api/v1/readiness")
         {
-            Reply(c,ready && request==null?200:503,new JObject {["apiVersion"]="1",["modelId"]="model_03",
+            Reply(c,ready && request==null?200:503,new JObject {["apiVersion"]="1",["modelId"]="model_05",
                 ["ready"]=ready && request==null,["reason"]=request!=null?"CONTAINER_ALREADY_USED":readinessError,
                 ["activeRunId"]=!Terminal(status)?runId:null,["sceneInitialLocalOrientation"]=ready?Orientation(initial):null,
                 ["currentLocalOrientation"]=ready?Orientation(motion.phiObj.localRotation):null});return;

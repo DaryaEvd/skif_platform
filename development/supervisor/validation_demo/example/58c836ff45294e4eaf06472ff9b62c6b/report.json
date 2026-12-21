@@ -1,0 +1,222 @@
+{
+  "validationId": "58c836ff45294e4eaf06472ff9b62c6b",
+  "recordedAt": "2026-12-20T14:46:59.220040+00:00",
+  "profile": "integration-demo-v1",
+  "modelId": "model_06",
+  "artifactDigest": "dcf7af34c429df71d987db8104ec63eadd0cf8f5aa8780eb1ec758e305ab8702",
+  "configurationHash": "c6924cc6eca389bafa7fb7f222f085498193e9d712c5f40f31e6709d308f631f",
+  "validatorHash": "7c05f6164a360c32e14f539fca385013875ec081153f15f5813992a1b493eb85",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "ruleVersion": "1.0",
+  "runs": [
+    {
+      "runId": "5f938757-89f6-4866-90d7-a2d3b66a1bd0",
+      "recordedAt": "2026-12-20T14:46:59.227280+00:00",
+      "id": "A1",
+      "checks": {
+        "exit_zero": true,
+        "fresh_file": true,
+        "no_error": true,
+        "echo": true,
+        "pixel_arrays": true
+      },
+      "inputHash": "e29d37880f4e8a257653a567722d5179f858bd14ea05f88be894008870ff596e",
+      "exit": 0,
+      "outputHash": "e7f1270fde2d0674ebead18565130d56cd1d2d13b833bb1375485d9b3331f362",
+      "error": null,
+      "timestamp": 2.380952380952381e-06,
+      "total": 6810,
+      "pixels": 233,
+      "imageHash": "fcc87574a768c233f8581a75981da8723f5b248b389c63c41d31da8088ad3cf7",
+      "seconds": 0.06509,
+      "status": "PASS"
+    },
+    {
+      "runId": "7345e1db-a4d0-4946-b6a0-8ad9f5e21d29",
+      "recordedAt": "2026-12-20T14:46:59.292896+00:00",
+      "id": "A2",
+      "checks": {
+        "exit_zero": true,
+        "fresh_file": true,
+        "no_error": true,
+        "echo": true,
+        "pixel_arrays": true
+      },
+      "inputHash": "e29d37880f4e8a257653a567722d5179f858bd14ea05f88be894008870ff596e",
+      "exit": 0,
+      "outputHash": "2e14f432be54152bfcd7bab87a31d8a898fc3efbce07b04af29cd3af90b38a2c",
+      "error": null,
+      "timestamp": 2.380952380952381e-06,
+      "total": 6810,
+      "pixels": 233,
+      "imageHash": "fcc87574a768c233f8581a75981da8723f5b248b389c63c41d31da8088ad3cf7",
+      "seconds": 0.06455,
+      "status": "PASS"
+    },
+    {
+      "runId": "db55f658-9fb9-4d4e-8b3e-f098ce14fdf9",
+      "recordedAt": "2026-12-20T14:46:59.358036+00:00",
+      "id": "N1",
+      "checks": {
+        "exit_zero": true,
+        "fresh_file": true,
+        "no_error": false,
+        "echo": true,
+        "pixel_arrays": true
+      },
+      "inputHash": "9bfdc979af222880cf9185d512ef73cf5abe0515002e9d7c6a87e5a1df1f979b",
+      "exit": 0,
+      "outputHash": "9391719871d4b873fa88561e3e30ee9c7628f3c8df918ce7187d28b524242ead",
+      "error": "{invalid std}",
+      "timestamp": 2.380952380952381e-10,
+      "total": 0,
+      "pixels": 0,
+      "imageHash": "6a3f5e2897c71579f068e3c2df8ebf4974d5957b84beb53bbb8de941907b61a6",
+      "seconds": 0.06479,
+      "status": "FAIL"
+    },
+    {
+      "runId": "c5488101-6f39-4625-817a-044a866881e5",
+      "recordedAt": "2026-12-20T14:46:59.423831+00:00",
+      "id": "D1",
+      "checks": {
+        "exit_zero": true,
+        "fresh_file": true,
+        "no_error": true,
+        "echo": true,
+        "pixel_arrays": true
+      },
+      "inputHash": "922b38430765bb34457ce3045b74e36773456589d78ae9920612fe05f7d9c221",
+      "exit": 0,
+      "outputHash": "59a03fd19926718ab707fd8d65fa41c0200ad0fe1051e75fbf7e20faaf976731",
+      "error": null,
+      "timestamp": 1.1904761904761906e-06,
+      "total": 6883,
+      "pixels": 233,
+      "imageHash": "b7cb773af39aebf44edfa62990ed8a98b2318812896d3371c70a8c0bb415c40b",
+      "seconds": 0.06524,
+      "status": "PASS"
+    },
+    {
+      "runId": "7394547c-b2ab-4746-abf9-68aca8b41197",
+      "recordedAt": "2026-12-20T14:46:59.490340+00:00",
+      "id": "S1",
+      "checks": {
+        "exit_zero": true,
+        "fresh_file": true,
+        "no_error": true,
+        "echo": true,
+        "pixel_arrays": true
+      },
+      "inputHash": "404ba41c994c1918fe26756318778bf0b110ec9ef45241b049c180a394b67862",
+      "exit": 0,
+      "outputHash": "f776538b917033f56efea1f6f2d791998e786e78b5e2155ebe21a0122e9854a9",
+      "error": null,
+      "timestamp": 2.380952380952381e-06,
+      "total": 6810,
+      "pixels": 233,
+      "imageHash": "fcc87574a768c233f8581a75981da8723f5b248b389c63c41d31da8088ad3cf7",
+      "seconds": 0.0649,
+      "status": "PASS"
+    },
+    {
+      "runId": "4707bda1-31e9-4506-8b0f-aeb5205f39dd",
+      "recordedAt": "2026-12-20T14:46:59.555859+00:00",
+      "id": "S2",
+      "checks": {
+        "exit_zero": true,
+        "fresh_file": true,
+        "no_error": true,
+        "echo": true,
+        "pixel_arrays": true
+      },
+      "inputHash": "baf0fcdb3dab429196db7517104b1b0d16609fa0aee4f7b781a8aac48565a320",
+      "exit": 0,
+      "outputHash": "22f14a0d1b0bc5f1bac3f99c8aee87ca7718605aaaa28be5cdf5464568a46b19",
+      "error": null,
+      "timestamp": 2.380952380952381e-06,
+      "total": 12,
+      "pixels": 12,
+      "imageHash": "17e12e805543857f33010f0fc30ca78ba6164b75184634be864f1f466f8b82fa",
+      "seconds": 0.06466,
+      "status": "PASS"
+    }
+  ],
+  "cases": [
+    {
+      "id": "S1",
+      "label": "Перевод м → мм",
+      "unit": "m",
+      "factor": 1000,
+      "expected": "PASS",
+      "slit": {
+        "range": [
+          -0.002,
+          0.002
+        ],
+        "unit": "m",
+        "width": 0.004
+      },
+      "edge": "PASS",
+      "sent": [
+        -2.0,
+        2.0
+      ],
+      "diagnosticOnly": false,
+      "total": 6810,
+      "local": "PASS",
+      "reference": "PASS",
+      "decision": "PASS"
+    },
+    {
+      "id": "S2",
+      "label": "Пропущен перевод единиц",
+      "unit": "m",
+      "factor": 1,
+      "expected": "FAIL",
+      "slit": {
+        "range": [
+          -0.002,
+          0.002
+        ],
+        "unit": "m",
+        "width": 0.004
+      },
+      "edge": "FAIL",
+      "sent": [
+        -0.002,
+        0.002
+      ],
+      "diagnosticOnly": true,
+      "total": 12,
+      "local": "PASS",
+      "decision": "FAIL"
+    },
+    {
+      "id": "S3",
+      "label": "Единица неизвестна",
+      "unit": null,
+      "factor": 1000,
+      "expected": "UNKNOWN",
+      "slit": {
+        "range": [
+          -0.002,
+          0.002
+        ],
+        "unit": null,
+        "width": 0.004
+      },
+      "edge": "UNKNOWN",
+      "decision": "UNKNOWN"
+    }
+  ],
+  "repeatability": "PASS",
+  "generalDemo": "PASS",
+  "excludedInputFields": [
+    "output_type",
+    "threads_num"
+  ],
+  "originalInputContract": "FAIL",
+  "demoTestsPassed": true
+}

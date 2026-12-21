@@ -55,3 +55,10 @@ out/
 # Do not add broad build-artifact rules here yet: Dockerfiles consume
 # build_data/, build/, Builds/ModelApi/ and mybuild/. Keep their delivery
 # explicit until a versioned artifact-download or CI build stage exists.
+
+# model_05 reproducible server artifacts and validation evidence
+/models/model_05/Builds/
+/validation-results/
+/scripts/model_05/__pycache__/
+/validation_demo/results/
+/validation_demo/__pycache__/

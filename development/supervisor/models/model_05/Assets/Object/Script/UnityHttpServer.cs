@@ -24,7 +24,7 @@ public class UnityHttpServer : MonoBehaviour
     private bool serverMode;
     private HttpListener httpListener;
     private Thread serverThread;
-    private bool isRunning = false;
+    private volatile bool isRunning = false;
     private Queue<Action> mainThreadQueue = new Queue<Action>();
     private object queueLock = new object();
 
@@ -112,7 +112,7 @@ public class UnityHttpServer : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogError($"Ошибка обработки запроса: {ex.Message}");
+                    QueueMainThreadAction(() => Debug.LogError($"Ошибка обработки запроса: {ex.Message}"));
                     SendResponse(response, HTTP_INTERNAL_ERROR, $"{{\"error\": \"{ex.Message}\"}}");
                 }
             }
@@ -125,7 +125,7 @@ public class UnityHttpServer : MonoBehaviour
             {
                 if (isRunning)
                 {
-                    Debug.LogError($"Критическая ошибка сервера: {ex.Message}");
+                    QueueMainThreadAction(() => Debug.LogError($"Критическая ошибка сервера: {ex.Message}"));
                 }
             }
         }
@@ -473,7 +473,7 @@ public class UnityHttpServer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Ошибка отправки ответа: {ex.Message}");
+            QueueMainThreadAction(() => Debug.LogError($"Ошибка отправки ответа: {ex.Message}"));
         }
     }
 

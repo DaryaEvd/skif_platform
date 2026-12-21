@@ -1,0 +1,102 @@
+{
+  "created": "2026-12-20T15:32:37.300879+00:00",
+  "source": "Синтетический угол, без Unity",
+  "phiDeg": 45.0,
+  "artifactDigest": "dcf7af34c429df71d987db8104ec63eadd0cf8f5aa8780eb1ec758e305ab8702",
+  "profile": "relative-X-demo-v1",
+  "beam": {
+    "lower": 0.001,
+    "upper": 0.001,
+    "left": 0.002,
+    "right": 0.002,
+    "width": 0.004,
+    "height": 0.002,
+    "centerOffsetX": 0.0,
+    "centerOffsetZ": 0.0
+  },
+  "rows": [
+    {
+      "id": "X1",
+      "shape": "cube",
+      "axis": "X",
+      "unit": "rad",
+      "edge": "PASS",
+      "decision": "PASS",
+      "diagnostic": false,
+      "local": "PASS",
+      "total": 6702,
+      "imageHash": "a6a89e1974dd69231500fae240b943f04bb20c4ae880b2409bab50e7ecde8686"
+    },
+    {
+      "id": "X2",
+      "shape": "cube",
+      "axis": "X",
+      "unit": "rad",
+      "edge": "PASS",
+      "decision": "PASS",
+      "diagnostic": false,
+      "local": "PASS",
+      "total": 6702,
+      "imageHash": "a6a89e1974dd69231500fae240b943f04bb20c4ae880b2409bab50e7ecde8686"
+    },
+    {
+      "id": "Z",
+      "shape": "cube",
+      "axis": "Z",
+      "unit": "rad",
+      "edge": "FAIL",
+      "decision": "FAIL",
+      "diagnostic": true,
+      "local": "PASS",
+      "total": 6804,
+      "imageHash": "a58ef1a7f212f70287661d950cd2dbb250f1817429f566512eea2073e260dfc5"
+    },
+    {
+      "id": "D",
+      "shape": "cube",
+      "axis": "X",
+      "unit": "deg",
+      "edge": "FAIL",
+      "decision": "FAIL",
+      "diagnostic": true,
+      "local": "PASS",
+      "total": 6799,
+      "imageHash": "c477f60d21a2b09ad7ee7bb121c056b72c26c394238fc5f92afd8868743216da"
+    },
+    {
+      "id": "U",
+      "shape": "cube",
+      "axis": "X",
+      "unit": "rad",
+      "edge": "UNKNOWN",
+      "decision": "UNKNOWN",
+      "diagnostic": false
+    },
+    {
+      "id": "SX",
+      "shape": "sphere",
+      "axis": "X",
+      "unit": "rad",
+      "edge": "PASS",
+      "decision": "PASS",
+      "diagnostic": false,
+      "local": "PASS",
+      "total": 6810,
+      "imageHash": "fcc87574a768c233f8581a75981da8723f5b248b389c63c41d31da8088ad3cf7"
+    },
+    {
+      "id": "SZ",
+      "shape": "sphere",
+      "axis": "Z",
+      "unit": "rad",
+      "edge": "FAIL",
+      "decision": "FAIL",
+      "diagnostic": true,
+      "local": "PASS",
+      "total": 6810,
+      "imageHash": "fcc87574a768c233f8581a75981da8723f5b248b389c63c41d31da8088ad3cf7"
+    }
+  ],
+  "repeat": "PASS",
+  "nominal": "PASS"
+}

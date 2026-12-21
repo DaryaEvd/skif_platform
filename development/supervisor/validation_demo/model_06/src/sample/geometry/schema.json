@@ -1,0 +1,8 @@
+{
+  "$id": "XRD://sample/geometry",
+  "title": "Sample geometry configuration",
+  "oneOf": [
+    {"$ref": "XRD://sample/geometry/csg"}
+  ],
+  "additionalProperties": false
+}
