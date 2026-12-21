@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "СКИФ · model_05 · ручная проверка",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Отправляйте вручную по одному. Примеры ошибок выбраны для показа. Это не запуск автоматических тестов Codex."
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "runId",
+      "value": "manual-01"
+    }
+  ],
+  "item": [
+    {
+      "name": "Поворот и наблюдение",
+      "item": [
+        {
+          "name": "01  Готовность",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/v1/readiness",
+            "description": "Перед первым запуском ждём HTTP 200, ready=true, modelId=model_05. После принятия 503 ожидаем.",
+            "header": []
+          }
+        },
+        {
+          "name": "02  Начать поворот на 90°",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/v1/runs",
+            "description": "Около 30 с при 3°/с. Ожидаем HTTP 202. Повтор без изменений вернёт 200.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"{{runId}}\",\n  \"experimentId\": \"manual-phi\",\n  \"parameters\": {\n    \"angleDeg\": 90,\n    \"speedDegPerSec\": 3\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "03  Статус и угол",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/v1/runs/{{runId}}",
+            "description": "Повторяйте Send. Смотрите status, snapshot.accumulatedRotationDeg и remainingAngleDeg.",
+            "header": []
+          }
+        },
+        {
+          "name": "04  История движения",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/v1/runs/{{runId}}/publications?after=0&limit=100",
+            "description": "Для следующей страницы укажите after равным nextAfter.",
+            "header": []
+          }
+        },
+        {
+          "name": "05  Результат",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/v1/runs/{{runId}}/result",
+            "description": "До успеха 409, после SUCCEEDED ожидаем 200.",
+            "header": []
+          }
+        },
+        {
+          "name": "06  Метаданные",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/v1/runs/{{runId}}/result/metadata",
+            "description": "runId, единицы, размер и SHA-256 исходного ответа.",
+            "header": []
+          }
+        },
+        {
+          "name": "07  Журнал модели",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/api/v1/runs/{{runId}}/logs?after=0&limit=100",
+            "description": "События конкретного расчёта.",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отдельные опыты • не запускать папку целиком",
+      "item": [
+        {
+          "name": "Отменить текущий поворот",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/v1/runs/{{runId}}/cancel",
+            "description": "Только во время работы. Для следующего запуска пересоздайте контейнер.",
+            "header": []
+          }
+        },
+        {
+          "name": "Изменить угол с тем же ID",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/v1/runs",
+            "description": "После 02 ожидаем 409 RUN_ID_CONFLICT.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"{{runId}}\",\n  \"experimentId\": \"manual-phi\",\n  \"parameters\": {\n    \"angleDeg\": 91,\n    \"speedDegPerSec\": 3\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Другой ID",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/v1/runs",
+            "description": "После 02 ожидаем 409 CONTAINER_ALREADY_USED.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"other-phi\",\n  \"experimentId\": \"manual-phi\",\n  \"parameters\": {\n    \"angleDeg\": 90,\n    \"speedDegPerSec\": 3\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Угол 0°",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/v1/runs",
+            "description": "На свежем экземпляре до 02 ожидаем 422.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"{{runId}}\",\n  \"experimentId\": \"manual-phi\",\n  \"parameters\": {\n    \"angleDeg\": 0,\n    \"speedDegPerSec\": 3\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Скорость 37°/с",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/v1/runs",
+            "description": "На свежем экземпляре до 02 ожидаем 422.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"runId\": \"{{runId}}\",\n  \"experimentId\": \"manual-phi\",\n  \"parameters\": {\n    \"angleDeg\": 90,\n    \"speedDegPerSec\": 37\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
