@@ -1,0 +1,31 @@
+{
+  "$id": "XRD://performance/input",
+  "tytle": "Input configuration",
+  "type": "object",
+  "required": ["timestamp", "exposure_time", "equipment"],
+  "properties": {
+    "timestamp": {"type": "number"},
+    "exposure_time": {"type": "number", "minimum": 0},
+    "random_seed": {
+      "description": "0 means using the current time as a seed",
+      "type": "integer",
+      "minimum": 0
+    },
+    "threads_number": {
+      "description": "0 means using the auto mode",
+      "type": "integer",
+      "minimum": 0
+    },
+    "equipment": {
+      "type": "object",
+      "required": ["source", "sample", "detector"],
+      "properties": {
+        "source": {"$ref": "XRD://source"},
+        "sample": {"$ref": "XRD://sample"},
+        "detector": {"$ref": "XRD://detector"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

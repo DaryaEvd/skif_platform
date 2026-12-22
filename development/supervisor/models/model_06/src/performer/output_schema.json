@@ -1,0 +1,25 @@
+{
+  "$id": "XRD://performance/output",
+  "title": "Output configuration",
+  "type": "object",
+  "required": ["output_type"],
+  "properties": {
+    "error": {"type": "string"},
+    "calculation_duration": {"type": "number", "minimum": 0},
+    "$ref": "XRD://tracer",
+    "image_CSR": {
+      "type": "object",
+      "description": "Detector's image Compressed Sparce Rows",
+      "properties": {
+        "width": {"type": "integer", "minimum": 0},
+        "height": {"type": "integer", "minimum": 0},
+        "max_val": {"type": "number", "minimum": 0},
+        "rows": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "cols": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "vals": {"type": "array", "items": {"type": "number", "minimum": 0}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

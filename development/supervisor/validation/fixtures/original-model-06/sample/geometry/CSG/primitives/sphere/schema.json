@@ -1,0 +1,18 @@
+{
+  "$id": "XRD://sample/geometry/csg/primitive/sphere",
+  "title": "CSG primitive - sphere",
+  "description": "All coordinates is in body's CS. Length unit is mm.",
+  "type": "object",
+  "required": ["type", "radius", "center"],
+  "properties": {
+    "type": {"type": "string", "enum": ["sphere"]},
+    "radius": {"type": "number", "minimum": 0},
+    "center": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    }
+  },
+  "additionalProperties": false
+}

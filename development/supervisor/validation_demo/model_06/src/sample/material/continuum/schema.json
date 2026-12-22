@@ -1,0 +1,29 @@
+{
+  "$id": "XRD://sample/material/continuum",
+  "title": "Continuum configuration",
+  "description": [
+    "Material designed as continous environment without defenite crystal structure.",
+    "Photon-env intersecting based on cross sections.",
+    "Density unit - g/sm^3. Molar mass unit - g/mol. Cross-sections unit - cm^2/g. Energy unit - MeV."
+  ],  
+  "type": "object",
+  "required": ["type", "density", "molar_mass", "cross_sections"],
+  "properties": {
+    "type": {"type": "string", "enum": ["continuum"]},
+    "formula": {"type": "string", "default": "none"},
+    "density": {"type": "number", "minimum": 0},
+    "molar_mass": {"type": "number", "minimum": 0},
+    "cross_sections": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Cross section table. [Energy Coh_scatt Incoh_scatt Absorbtion]",
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {"type": "number", "minimum": 0}
+      }
+    }
+  },
+  "additionalProperties": false
+}

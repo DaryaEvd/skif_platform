@@ -1,0 +1,140 @@
+{
+  "passportVersion": "1.0.0",
+  "modelId": "model_06",
+  "modelVersion": null,
+  "modelName": "model_06",
+  "purpose": "Техническая проверка одноразового вычисления в объявленной конфигурации",
+  "implementation": "C++ CLI: исходник, сборочная копия и бинарник идентифицируются отдельно",
+  "artifact": {
+    "kind": "cpp",
+    "path": "validation_demo/build/xrd",
+    "source": "models/model_06/src"
+  },
+  "artifactDigest": null,
+  "execution": {
+    "mode": "one_shot",
+    "transport": "CLI",
+    "requiredOperations": [
+      "initialize",
+      "run",
+      "result",
+      "close"
+    ]
+  },
+  "ports": {
+    "request": {
+      "id": "request",
+      "direction": "input",
+      "dataType": "object",
+      "schemaRef": "urn:skif:cpp-input",
+      "jsonPath": "/",
+      "quantity": null,
+      "unit": null,
+      "dimension": null,
+      "range": null,
+      "coordinates": null,
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    },
+    "horizontal": {
+      "id": "horizontal",
+      "direction": "input",
+      "dataType": "array",
+      "schemaRef": "urn:skif:range",
+      "jsonPath": "/equipment/source/horizontal_range",
+      "quantity": null,
+      "unit": "mm",
+      "dimension": "length",
+      "range": null,
+      "coordinates": "beam-local",
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    },
+    "vertical": {
+      "id": "vertical",
+      "direction": "input",
+      "dataType": "array",
+      "schemaRef": "urn:skif:range",
+      "jsonPath": "/equipment/source/vertical_range",
+      "quantity": null,
+      "unit": "mm",
+      "dimension": "length",
+      "range": null,
+      "coordinates": "beam-local",
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    },
+    "nutation": {
+      "id": "nutation",
+      "direction": "input",
+      "dataType": "number",
+      "schemaRef": "urn:skif:number",
+      "jsonPath": "/equipment/sample/orientation/nutation",
+      "quantity": null,
+      "unit": "rad",
+      "dimension": "angle",
+      "range": null,
+      "coordinates": "sample-ZXZ",
+      "axis": "X",
+      "required": true,
+      "freshness": "same_run"
+    },
+    "image": {
+      "id": "image",
+      "direction": "output",
+      "dataType": "object",
+      "schemaRef": "urn:skif:image",
+      "jsonPath": "/image_CSR",
+      "quantity": null,
+      "unit": null,
+      "dimension": null,
+      "range": null,
+      "coordinates": null,
+      "axis": null,
+      "required": true,
+      "freshness": "same_run"
+    }
+  },
+  "applicability": {
+    "scope": "tested_configuration",
+    "physicalRange": null
+  },
+  "limitations": [
+    "Физическая адекватность не доказана",
+    "Обобщение на неизвестные диапазоны запрещено"
+  ],
+  "observability": [
+    "runId",
+    "request",
+    "result",
+    "artifactDigest"
+  ],
+  "repeatability": {
+    "metric": "image_CSR_exact",
+    "tolerance": 0,
+    "seed": 42,
+    "threads": 1
+  },
+  "requiredChecks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "fixtures": [
+    "fixtures/cpp-input.json"
+  ],
+  "scientificEvidence": null
+}

@@ -1,0 +1,9 @@
+{
+  "$id": "XRD://detector/base",
+  "title": "Detectors configuration",
+  "type": "object",
+  "oneOf": [
+    {"$ref": "XRD://detector/pilatus3r1m"}
+  ],
+  "additionalProperties": false
+}

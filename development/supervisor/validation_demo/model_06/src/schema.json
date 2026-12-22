@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "XRD://main",
+  "title": "XRD main configuration",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "XRD://performance/input"
+    },
+    {
+      "$ref": "XRD://performance/output"
+    }
+  ],
+  "additionalProperties": false
+}

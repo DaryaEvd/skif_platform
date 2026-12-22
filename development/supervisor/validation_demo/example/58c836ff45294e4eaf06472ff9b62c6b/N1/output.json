@@ -1,0 +1,100 @@
+{
+  "calculation_duration": 0.000552232,
+  "equipment": {
+    "detector": {
+      "center": [
+        0,
+        100,
+        0
+      ],
+      "energy_threshold": 4,
+      "orientation": {
+        "nutation": 0,
+        "precession": 0,
+        "rotation": 0
+      },
+      "type": "pilatus3r1m"
+    },
+    "sample": {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "geometry": {
+        "elements_tree": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.25,
+          "type": "sphere"
+        },
+        "type": "CSG"
+      },
+      "material": {
+        "cross_sections": [
+          [
+            0.001,
+            0.1,
+            0.1,
+            1
+          ],
+          [
+            0.04,
+            0.1,
+            0.1,
+            1
+          ]
+        ],
+        "density": 1,
+        "type": "continuum"
+      },
+      "orientation": {
+        "nutation": 0,
+        "precession": 0,
+        "rotation": 0
+      }
+    },
+    "source": {
+      "center": [
+        0,
+        -100,
+        0
+      ],
+      "direction_divergence": 0,
+      "energy": {
+        "mean": 8,
+        "std": 0
+      },
+      "horizontal_range": [
+        -2,
+        2
+      ],
+      "orientation": {
+        "nutation": 0,
+        "precession": 0,
+        "rotation": 0
+      },
+      "type": "slit",
+      "vertical_range": [
+        -1,
+        1
+      ]
+    }
+  },
+  "error": "{invalid std}",
+  "exposure_time": 1e-08,
+  "image_CSR": {
+    "cols": [],
+    "height": 1043,
+    "max_val": 1048575,
+    "rows": [],
+    "vals": [],
+    "width": 981
+  },
+  "random_seed": 42,
+  "threads_number": 1,
+  "timestamp": 2.380952380952381e-10
+}

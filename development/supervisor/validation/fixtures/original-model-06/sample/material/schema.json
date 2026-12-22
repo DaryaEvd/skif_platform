@@ -1,0 +1,9 @@
+{
+  "$id": "XRD://sample/material",
+  "title": "Sample material configuration",
+  "type": "object",
+  "oneOf": [
+    {"$ref": "XRD://sample/material/continuum"}
+  ],
+  "additionalProperties": false
+}

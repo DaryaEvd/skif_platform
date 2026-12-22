@@ -1,0 +1,246 @@
+{
+  "scenarioId": "E20",
+  "scenarioVersion": "1.0.0",
+  "profile": "integration-demo",
+  "nodes": [
+    {
+      "nodeId": "beam",
+      "modelId": "model_03_beam_python",
+      "inputs": {
+        "request": {
+          "lower": 1,
+          "upper": 1,
+          "left": 2,
+          "right": 2
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "nodeId": "phi",
+      "modelId": "model_05",
+      "inputs": {
+        "request": {
+          "angleDeg": 45,
+          "speedDegPerSec": 15
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "nodeId": "detector",
+      "modelId": "model_06",
+      "inputs": {
+        "request": {
+          "timestamp": 0.0,
+          "random_seed": 42,
+          "threads_num": 1,
+          "output_type": "image",
+          "exposure_time": 1e-08,
+          "equipment": {
+            "source": {
+              "type": "slit",
+              "center": [
+                0,
+                -100,
+                0
+              ],
+              "orientation": {
+                "precession": 0,
+                "nutation": 0,
+                "rotation": 0
+              },
+              "horizontal_range": [
+                -2,
+                2
+              ],
+              "vertical_range": [
+                -1,
+                1
+              ],
+              "direction_divergence": 0,
+              "energy": {
+                "mean": 8,
+                "std": 0.1
+              }
+            },
+            "sample": {
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "orientation": {
+                "precession": 0,
+                "nutation": 0,
+                "rotation": 0
+              },
+              "geometry": {
+                "type": "CSG",
+                "elements_tree": {
+                  "type": "cube",
+                  "halfsize": [
+                    1.6,
+                    0.75,
+                    0.1
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "orientation": {
+                    "precession": 0,
+                    "nutation": 0,
+                    "rotation": 0
+                  }
+                }
+              },
+              "material": {
+                "type": "continuum",
+                "density": 1,
+                "cross_sections": [
+                  [
+                    0.001,
+                    0.1,
+                    0.1,
+                    1
+                  ],
+                  [
+                    0.04,
+                    0.1,
+                    0.1,
+                    1
+                  ]
+                ]
+              }
+            },
+            "detector": {
+              "type": "pilatus3r1m",
+              "center": [
+                0,
+                100,
+                0
+              ],
+              "energy_threshold": 4,
+              "orientation": {
+                "precession": 0,
+                "nutation": 0,
+                "rotation": 0
+              }
+            }
+          }
+        }
+      },
+      "parameters": {}
+    }
+  ],
+  "edges": [
+    {
+      "edgeId": "horizontal",
+      "source": "beam",
+      "sourcePort": "beam",
+      "target": "detector",
+      "targetPort": "horizontal",
+      "transformation": {
+        "name": "beam_sides_to_horizontal_range",
+        "version": "1.0.0"
+      },
+      "readiness": "SUCCEEDED",
+      "freshness": "same_run",
+      "constraints": {},
+      "unit": "mm",
+      "dimension": "length",
+      "coordinates": "beam-local",
+      "axis": null,
+      "scope": "configuration"
+    },
+    {
+      "edgeId": "vertical",
+      "source": "beam",
+      "sourcePort": "beam",
+      "target": "detector",
+      "targetPort": "vertical",
+      "transformation": {
+        "name": "beam_sides_to_vertical_range",
+        "version": "1.0.0"
+      },
+      "readiness": "SUCCEEDED",
+      "freshness": "same_run",
+      "constraints": {},
+      "unit": "mm",
+      "dimension": "length",
+      "coordinates": "beam-local",
+      "axis": null,
+      "scope": "configuration"
+    },
+    {
+      "edgeId": "nutation",
+      "source": "phi",
+      "sourcePort": "phi",
+      "target": "detector",
+      "targetPort": "nutation",
+      "transformation": {
+        "name": "relative_phi_to_zxz_nutation_demo",
+        "version": "1.0.1"
+      },
+      "readiness": "SUCCEEDED",
+      "freshness": "same_run",
+      "constraints": {},
+      "unit": "rad",
+      "dimension": "angle",
+      "coordinates": "sample-ZXZ",
+      "axis": "X",
+      "scope": "configuration"
+    }
+  ],
+  "requiredChecks": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+  ],
+  "synchronization": {
+    "mode": "one_shot",
+    "order": [
+      "beam",
+      "phi",
+      "detector"
+    ]
+  },
+  "finalCriteria": {
+    "nodes": [
+      "detector"
+    ],
+    "allowZero": true
+  },
+  "expectedEvidence": [
+    "request",
+    "result",
+    "metadata",
+    "runId",
+    "artifactDigest",
+    "logs"
+  ],
+  "assumptions": [
+    "local_X_aligned",
+    "positive_sign_aligned",
+    "initial_bases_assumed",
+    "other_angles_zero",
+    "relative_rotation",
+    "ZXZ"
+  ],
+  "applicability": [],
+  "evidenceOverrides": {},
+  "scientificEvidence": null
+}

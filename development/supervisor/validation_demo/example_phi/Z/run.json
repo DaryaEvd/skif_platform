@@ -1,0 +1,22 @@
+{
+  "runId": "d86c5606-ac1c-472b-80d3-c7f92095ee84",
+  "recordedAt": "2026-12-20T15:32:37.562236+00:00",
+  "id": "Z",
+  "checks": {
+    "exit_zero": true,
+    "fresh_file": true,
+    "no_error": true,
+    "echo": true,
+    "pixel_arrays": true
+  },
+  "inputHash": "0119bf27a22f4d4e9bf763d50f14c4dec64861ccbe3af645d95550ae8b2bd46f",
+  "exit": 0,
+  "outputHash": "9d21edc3b3dcf686ac3762026432d9a2538d4d81890e3a3a116ecb3a5807d124",
+  "error": null,
+  "timestamp": 2.380952380952381e-06,
+  "total": 6804,
+  "pixels": 234,
+  "imageHash": "a58ef1a7f212f70287661d950cd2dbb250f1817429f566512eea2073e260dfc5",
+  "seconds": 0.11513,
+  "status": "PASS"
+}

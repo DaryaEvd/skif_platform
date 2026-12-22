@@ -1,0 +1,16 @@
+{
+  "name": "meters_to_millimeters",
+  "version": "1.0.0",
+  "inputUnit": "m",
+  "outputUnit": "mm",
+  "inputQuantity": "length",
+  "outputQuantity": "length",
+  "operation": "x * 1000",
+  "conditions": [],
+  "examples": [
+    {
+      "input": 0.002,
+      "output": 2
+    }
+  ]
+}

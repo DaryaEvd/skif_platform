@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/SidebarsStyle.uss?fileID=7433441132597879392&amp;guid=31c712f9b1f6b4e82961117ebeebe257&amp;type=3#SidebarsStyle" />
+    <ui:VisualElement class="root">
+        <ui:VisualElement class="sidebar left">
+            <ui:Button text="Скрыть левую панель" name="btnHideLeft" class="btn-close-sidebar" />
+            <ui:VisualElement class="panel-system-a">
+                <ui:Label text="SYSTEM A:" class="system-title" />
+                <ui:VisualElement class="grid-header">
+                    <ui:Label text="M1 Lower" class="header-cell" />
+                    <ui:Label text="M2 Upper" class="header-cell" />
+                    <ui:Label text="M3 Left" class="header-cell" />
+                    <ui:Label text="M4 Right" class="header-cell" />
+                </ui:VisualElement>
+                <ui:Label text="TARGET POSITION WINDOW write (µm)" class="section-label" />
+                <ui:VisualElement class="section">
+                    <ui:VisualElement class="row-data">
+                        <ui:TextField value="0"  name="valueM1" class="data-input" />
+                        <ui:TextField value="0" name="valueM2" class="data-input" />
+                        <ui:TextField value="0" name="valueM3" class="data-input" />
+                        <ui:TextField value="0" name="valueM4" class="data-input" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row-buttons">
+                        <ui:Button text="WRITE" name="btnWriteM1" class="btn-blue" />
+                        <ui:Button text="WRITE" name="btnWriteM2" class="btn-blue" />
+                        <ui:Button text="WRITE" name="btnWriteM3" class="btn-blue" />
+                        <ui:Button text="WRITE" name="btnWriteM4" class="btn-blue" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button text="Показать левую панель" name="btnShowLeft" class="show-left" />
+        <ui:VisualElement class="content" />
+        <ui:VisualElement class="sidebar right">
+            <ui:Button text="Скрыть правую панель" name="btnHideRight" />
+            <ui:VisualElement name="togglePanel" class="toggle-panel">
+                <ui:Label text="Переключение" class="title" />
+                <ui:Button text="Toggle Expand" name="btnToggleExpand" />
+            </ui:VisualElement>
+            <ui:VisualElement name="speedModePanel" class="toggle-panel">
+                <ui:Label text="Режим скорости" class="title" />
+                <ui:Button text="Ускоренный режим" name="btnToggleSpeedMode" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cameraSidebar" class="camera-toggle">
+                <ui:Label text="Выбор камеры" class="title" />
+                <ui:Button text="Основная Камера" name="btnMainCam" />
+                <ui:Button text="Передняя часть" name="btnFrontCam" />
+                <ui:Button text="Задняя часть" name="btnBackCam" />
+                <ui:Button text="Камера Луча" name="btnBeamCam" />
+            </ui:VisualElement>
+            <ui:VisualElement name="infoPanel" class="info-panel">
+                <ui:Label text="Название элемента" class="title" />
+                <ui:Label name="infoText" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button text="Открыть правую панель" name="btnShowRight" class="show-right" />
+    </ui:VisualElement>
+</ui:UXML>

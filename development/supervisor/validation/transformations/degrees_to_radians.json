@@ -1,0 +1,16 @@
+{
+  "name": "degrees_to_radians",
+  "version": "1.0.0",
+  "inputUnit": "deg",
+  "outputUnit": "rad",
+  "inputQuantity": "angle",
+  "outputQuantity": "angle",
+  "operation": "x * pi / 180",
+  "conditions": [],
+  "examples": [
+    {
+      "input": 180,
+      "output": 3.141592653589793
+    }
+  ]
+}

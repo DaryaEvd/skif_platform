@@ -1,0 +1,10 @@
+{
+  "$id": "sample:://geometry/csg/primitive",
+  "title": "CSG primitive configuration",
+  "type": "object",
+  "oneOf": [
+    {"$ref": "sample:://geometry/csg/primitive/sphere"},
+    {"$ref": "sample:://geometry/csg/primitive/cube"}
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,73 @@
+{
+  "equipment_name": "Monochromatic Slit Block",
+  "equipment_type": "Beamline aperture and shutter assembly",
+  "equipment_unique_id": "CKP1_7_Beamline_MonochromaticSlitBlock",
+  "station_or_subsystem": "CKP1_7 / Beamline",
+  "functional_purpose": "Form and limit beam aperture, control slit positioning by 4 motorized channels (M1-M4), and provide front/rear beam visualization.",
+  "manufacturer_or_model_source": "Unity model assembled in project monochromatic-beam-slit-block (authoring source: local project assets and prefabs).",
+  "model_version": "1.0.0",
+  "created_or_updated_at": "2026-05-10",
+  "author": "Kirill Romanov",
+  "main_components": [
+    "CKP1_7_Beamline_MonochromaticSlitBlock_Assembly_Front",
+    "CKP1_7_Beamline_MonochromaticSlitBlock_Assembly_Rear",
+    "CKP1_7_Beamline_MonochromaticSlitBlock_BoltGroup_Front",
+    "CKP1_7_Beamline_MonochromaticSlitBlock_BoltGroup_Rear",
+    "CKP1_7_Beamline_MonochromaticSlitBlock_CarriageGroup_Front",
+    "CKP1_7_Beamline_MonochromaticSlitBlock_CarriageGroup_Rear",
+    "SubD15Port_M1M2",
+    "SubD15Port_M3M4",
+    "Carriage_M1",
+    "Carriage_M2",
+    "Carriage_M3",
+    "Carriage_M4",
+    "StepperMotor_M1",
+    "StepperMotor_M2",
+    "StepperMotor_M3",
+    "StepperMotor_M4",
+    "LimitSwitch_1",
+    "LimitSwitch_2",
+    "LimitSwitch_3",
+    "LimitSwitch_4",
+    "LimitSwitch_5",
+    "LimitSwitch_6",
+    "LimitSwitch_7",
+    "LimitSwitch_8",
+    "BeamUpstream",
+    "BeamDownstream"
+  ],
+  "monitored_parameters": [
+    "M1 target position (mm)",
+    "M2 target position (mm)",
+    "M3 target position (mm)",
+    "M4 target position (mm)",
+    "M1 current position (mm)",
+    "M2 current position (mm)",
+    "M3 current position (mm)",
+    "M4 current position (mm)",
+    "M1 motor angle (deg)",
+    "M2 motor angle (deg)",
+    "M3 motor angle (deg)",
+    "M4 motor angle (deg)",
+    "M1 motor speed (RPM)",
+    "M2 motor speed (RPM)",
+    "M3 motor speed (RPM)",
+    "M4 motor speed (RPM)",
+    "Limit switch pin states (SUB-D15 pins)",
+    "Beam lower/upper/left/right aperture"
+  ],
+  "control_actions": [
+    "Set target position for M1",
+    "Set target position for M2",
+    "Set target position for M3",
+    "Set target position for M4"
+  ],
+  "possible_states": [
+    "Ready",
+    "Moving",
+    "Fault"
+  ],
+  "documentation_links": [
+    "https://www.jjxray.dk/product/ib-c22-hv/"
+  ]
+}

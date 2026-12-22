@@ -1,0 +1,85 @@
+.
+.
+
+gitignore
+# Объектные файлы
+*.o
+*.obj
+*.ko
+
+# Исполняемые файлы
+*.exe
+*.out
+*.app
+*.bin
+
+# Библиотеки
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+
+# Файлы отладки
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Временные файлы компиляции
+*.s
+*.i
+*.ii
+*.slo
+
+# Автогенерируемые файлы
+Makefile
+Makefile.in
+aclocal.m4
+autom4te.cache/
+config.log
+config.status
+configure
+libtool
+stamp-h1
+
+# Промежуточные файлы сборки
+*.lo
+*.la
+.deps/
+.dirstamp
+.libs/
+
+# Кэш компилятора
+*.gcno
+*.gcda
+*.gcov
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!*.cmake.in
+build/
+
+# Coverage reports
+*.gcov
+*.lcov
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Проект специфичные
+*.log
+
+visualizer/venv

@@ -1,0 +1,24 @@
+{
+  "name": "beam_sides_to_horizontal_range",
+  "version": "1.0.0",
+  "inputUnit": "m",
+  "outputUnit": "mm",
+  "inputQuantity": "length",
+  "outputQuantity": "length",
+  "operation": "[-left * 1000, right * 1000]",
+  "conditions": [],
+  "examples": [
+    {
+      "input": {
+        "left": 0.002,
+        "right": 0.003,
+        "lower": 0.001,
+        "upper": 0.002
+      },
+      "output": [
+        -2,
+        3
+      ]
+    }
+  ]
+}

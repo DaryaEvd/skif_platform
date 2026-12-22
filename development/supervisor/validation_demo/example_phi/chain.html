@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>СКИФ | Phi</title>
+<style>body{max-width:950px;margin:5% auto;padding:15px;font:17px/1.5 system-ui;color:#122844}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #cad7df}th,p:first-child{background:#e2f5f0}small{overflow-wrap:anywhere}h1{line-height:1.2}</style>
+<p>СКИФ &nbsp; / &nbsp; Станция 1–7 &nbsp; / &nbsp; relative-X-demo-v1</p>
+<h1>Как выбор оси меняет результат расчёта</h1>
+<p>Синтетический угол, без Unity · Φ = 45.000000° · щель 4 × 2 мм · 10 000 фотонов. Геометрия створок перенесена из BeamModel.cs в Python. Расчёт детектора выполняет C++.</p>
+<table><tr><th>Опыт</th><th>Образец</th><th>Ось</th><th>Ед.</th><th>C++</th><th>Сумма</th><th>Связь и запуск</th></tr><tr><td>X1</td><td>cube</td><td>X</td><td>rad</td><td>PASS</td><td>6702</td><td>PASS</td></tr><tr><td>X2</td><td>cube</td><td>X</td><td>rad</td><td>PASS</td><td>6702</td><td>PASS</td></tr><tr><td>Z</td><td>cube</td><td>Z</td><td>rad</td><td>PASS</td><td>6804</td><td>FAIL</td></tr><tr><td>D</td><td>cube</td><td>X</td><td>deg</td><td>PASS</td><td>6799</td><td>FAIL</td></tr><tr><td>U</td><td>cube</td><td>X</td><td>rad</td><td>—</td><td>—</td><td>UNKNOWN</td></tr><tr><td>SX</td><td>sphere</td><td>X</td><td>rad</td><td>PASS</td><td>6810</td><td>PASS</td></tr><tr><td>SZ</td><td>sphere</td><td>Z</td><td>rad</td><td>PASS</td><td>6810</td><td>FAIL</td></tr></table>
+<p>Повторяемость полного изображения X1 и X2 · PASS. Итог штатной пары · PASS.</p>
+<p>В стенде начальные оси условно совмещены, знак положительный. В ZXZ вторая ось X. Z и SZ подменяют ось, D передаёт градусы как радианы. При FAIL расчёт разрешён только в диагностическом режиме. В U соответствие координат неизвестно, передача остановлена.</p>
+<p>cube — прямоугольный параллелепипед, sphere — сфера. Сумма счётчиков служит наблюдением. Решение о связи определяется контрактом. Физическая точность и калибровка станции не проверены.</p>
+<small>SHA-256 C++ · dcf7af34c429df71d987db8104ec63eadd0cf8f5aa8780eb1ec758e305ab8702</small>

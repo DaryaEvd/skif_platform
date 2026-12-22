@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skif:image",
+  "type": "object",
+  "properties": {
+    "width": {
+      "const": 981
+    },
+    "height": {
+      "const": 1043
+    },
+    "max_val": {
+      "const": 1048575
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1042
+      }
+    },
+    "cols": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 980
+      }
+    },
+    "vals": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1048575
+      }
+    }
+  },
+  "required": [
+    "width",
+    "height",
+    "max_val",
+    "rows",
+    "cols",
+    "vals"
+  ],
+  "additionalProperties": false
+}
