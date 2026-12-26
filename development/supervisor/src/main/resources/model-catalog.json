@@ -1,0 +1,33 @@
+[
+  {
+    "modelId": "model_05",
+    "technology": "UNITY",
+    "version": "phi-relative-v1",
+    "launch": "docker-http-v1",
+    "sourceRoot": "models/model_05",
+    "buildDirectory": "Builds/ModelApi",
+    "dockerfile": "models/model_05/Dockerfile.api",
+    "image": "skif-model-05:local",
+    "legacyPath": "model_05",
+    "scenario": "phi-relative-v1",
+    "unityVersion": "6000.5.5f1"
+  },
+  {
+    "modelId": "python",
+    "technology": "PYTHON",
+    "version": "1.0",
+    "launch": "docker-http-v1",
+    "image": "sha256:23add2c04babf00981ff7552ead87d7c9d04c154c0473ff59a7e0ca64626b0b7",
+    "expectedImageId": "sha256:23add2c04babf00981ff7552ead87d7c9d04c154c0473ff59a7e0ca64626b0b7",
+    "legacyPath": "model_01"
+  },
+  {
+    "modelId": "c",
+    "technology": "C",
+    "version": "1.0",
+    "launch": "docker-http-v1",
+    "image": "sha256:f618be7a0b031541061ebc0c150f264c1d8dac298b3b2c7e8653b77a48349f4d",
+    "expectedImageId": "sha256:f618be7a0b031541061ebc0c150f264c1d8dac298b3b2c7e8653b77a48349f4d",
+    "legacyPath": "model_02"
+  }
+]

@@ -1,16 +1,16 @@
 {
-  "experimentName": "Unity: finite fractional relative Phi",
+  "experimentName": "model_05: live Phi 90 degrees",
   "models": [
     {
-      "modelId": "unity-phi",
+      "modelId": "model_05",
       "name": "Unity Phi",
       "order": 1,
       "version": "phi-relative-v1",
       "language": "UNITY",
-      "modelPath": "model_03",
+      "modelPath": "model_05",
       "parameters": {
-        "angleDeg": 15.5,
-        "speedDegPerSec": 7.75
+        "angleDeg": 90,
+        "speedDegPerSec": 4.5
       }
     }
   ]

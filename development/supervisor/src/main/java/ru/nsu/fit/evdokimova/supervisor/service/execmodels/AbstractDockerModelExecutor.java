@@ -18,12 +18,13 @@ import java.util.concurrent.*;
 /** Docker is the environment; only the model HTTP API determines calculation success. */
 public abstract class AbstractDockerModelExecutor implements ModelExecutor {
     protected final MainPaths paths;
+    protected final ModelCatalog catalog;
     protected final ExperimentFiles files;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
     @Value("${supervisor.runtime.readiness-seconds:60}") private long readinessSeconds=60;
     @Value("${supervisor.runtime.expected-seconds:600}") private long expectedSeconds=600;
     @Value("${supervisor.runtime.poll-millis:200}") private long pollMillis=200;
-    protected AbstractDockerModelExecutor(MainPaths paths, ExperimentFiles files) { this.paths=paths; this.files=files; }
+    protected AbstractDockerModelExecutor(MainPaths paths, ExperimentFiles files, ModelCatalog catalog) { this.paths=paths; this.files=files; this.catalog=catalog; }
 
     protected void validatePackage(ModelRequest model) throws Exception { }
 
@@ -85,14 +86,16 @@ public abstract class AbstractDockerModelExecutor implements ModelExecutor {
             long cursor=endpoint.equals("logs")?logs:publications;
             while (true) {
                 JsonNode page=get(runPath()+"/"+endpoint+"?after="+cursor+"&limit=100");
+                if (!runId.equals(page.path("runId").asText())) throw new IOException("MODEL_PROTOCOL_ERROR: journal runId mismatch");
                 if (!page.path("items").isArray()) throw new IOException("MODEL_PROTOCOL_ERROR: journal items missing");
                 for (JsonNode item:page.get("items")) {
                     long seq=item.path("seq").asLong();
-                    if (seq<=cursor) throw new IOException("MODEL_PROTOCOL_ERROR: invalid journal sequence");
+                    if (seq!=cursor+1) throw new IOException("MODEL_PROTOCOL_ERROR: invalid journal sequence");
                     files.append(file(endpoint+".jsonl"),files.mapper.writeValueAsString(item)); cursor=seq;
                     if (endpoint.equals("logs")) logs=cursor; else publications=cursor;
                 }
                 if (!page.path("hasMore").asBoolean()) break;
+                if (page.get("items").isEmpty()) throw new IOException("MODEL_PROTOCOL_ERROR: empty nonterminal page");
             }
         }
         void collect() throws Exception { journals("logs"); journals("publications"); }
@@ -102,7 +105,7 @@ public abstract class AbstractDockerModelExecutor implements ModelExecutor {
                 api("POST",runPath()+"/cancel",Map.of(),true);
                 long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
                 while (System.nanoTime()<end) {
-                    JsonNode status=get(runPath()); files.write(file("model-status.json"),status); collect();
+                    JsonNode status=get(runPath()); saveState(status); collect();
                     if (Set.of("CANCELLED","SUCCEEDED","FAILED").contains(status.path("status").asText())) return;
                     Thread.sleep(100);
                 }
@@ -136,20 +139,107 @@ public abstract class AbstractDockerModelExecutor implements ModelExecutor {
             ctx.cleanupConfirmed=true;
             files.write(file("cleanup.json"),Map.of("container",name,"removed",true));
         }
+        void saveState(JsonNode state) throws Exception {
+            if (!runId.equals(state.path("runId").asText())) throw new IOException("MODEL_PROTOCOL_ERROR: runId mismatch");
+            var saved=state.deepCopy();
+            ((com.fasterxml.jackson.databind.node.ObjectNode)saved).put("receivedAt",Instant.now().toString());
+            files.write(file("model-status.json"),saved);
+        }
+        Path manifest(ModelCatalog.Definition d) {
+            return paths.getProjectRoot().toAbsolutePath().resolve(d.sourceRoot()).resolve(d.buildDirectory()).resolve("model-api-build.json");
+        }
+        void verifyImage(String imageId, ModelCatalog.Definition d) throws Exception {
+            if(d.expectedImageId()!=null && !d.expectedImageId().equals(imageId))
+                throw new IOException("IMAGE_INCOMPATIBLE: pinned image ID differs");
+            if(model.getLanguage()!=ModelLanguage.UNITY) return;
+            Path local=manifest(d);
+            JsonNode expected=files.read(local);
+            String verifier=name+"-verify";
+            List<String> args=new ArrayList<>(List.of("create","--name",verifier,"--label",
+                "skif.supervisor.experiment="+ctx.experimentId,"--entrypoint","/usr/bin/sha256sum",imageId));
+            args.add("/app/model-api-build.json");
+            for(var entry:expected.path("files").properties()) args.add("/app/"+entry.getKey());
+            try {
+                ctx.cleanupConfirmed=false;
+                docker(false,args.toArray(String[]::new));
+                ctx.check();
+                String hashes=docker(true,"start","-a",verifier);
+                if(!docker(true,"inspect","--format","{{.State.ExitCode}}",verifier).equals("0"))
+                    throw new IOException("IMAGE_INCOMPATIBLE: missing image files");
+                Map<String,String> actual=new HashMap<>();
+                for(String line:hashes.split("\n")) {
+                    int separator=line.indexOf("  ");
+                    if(separator>0) actual.put(line.substring(separator+2),line.substring(0,separator));
+                }
+                if(!UnityModelExecutor.hash(local).equals(actual.get("/app/model-api-build.json")))
+                    throw new IOException("IMAGE_INCOMPATIBLE: image manifest differs from verified local build");
+                for(var entry:expected.path("files").properties())
+                    if(!entry.getValue().asText().equals(actual.get("/app/"+entry.getKey())))
+                        throw new IOException("IMAGE_INCOMPATIBLE: hash differs: "+entry.getKey());
+            } finally {
+                // Name is unique to this session and never supplied by the API.
+                docker(false,"rm","-f",verifier);
+                ctx.cleanupConfirmed=true;
+            }
+        }
+        String prepareImage() throws Exception {
+            var d=catalog.get(model.getModelId());
+            String imageId=null;
+            String buildTag=model.getLanguage()==ModelLanguage.UNITY
+                ?"skif-supervisor-build:"+d.modelId()+"-"+UnityModelExecutor.hash(manifest(d)).substring(0,24):null;
+            var candidates=new ArrayList<String>();candidates.add(d.image());
+            if(buildTag!=null) candidates.add(buildTag);
+            for(String candidate:candidates) {
+                try {
+                    imageId=docker(true,"image","inspect","--format","{{.Id}}",candidate);
+                    verifyImage(imageId,d);break;
+                } catch(IOException unavailable) {
+                    ctx.event.accept("Configured image unavailable/incompatible: "+unavailable.getMessage());
+                    if(d.dockerfile()==null) throw unavailable;
+                    imageId=null;
+                }
+            }
+            if(imageId==null) {
+                // Minimal, server-selected context; never send the whole Unity workspace to Docker.
+                Path root=paths.getProjectRoot().toAbsolutePath();
+                Path context=file("build-context");Files.createDirectories(context);
+                Path source=root.resolve(d.sourceRoot()).resolve(d.buildDirectory());
+                Path target=context.resolve(d.sourceRoot()).resolve(d.buildDirectory());
+                try(var walk=Files.walk(source)) {
+                    for(Path from:walk.toList()) {
+                        Path to=target.resolve(source.relativize(from));
+                        if(Files.isDirectory(from)) Files.createDirectories(to);
+                        else Files.copy(from,to);
+                    }
+                }
+                Files.copy(root.resolve(d.dockerfile()),context.resolve("Dockerfile"));
+                int code=command(List.of("docker","build","--iidfile",file("image.id").toString(),
+                    "-t",buildTag,context.toString()),file("build.log"),true);
+                if(code!=0) throw new IOException("BUILD_FAILED: exit="+code+"; see build.log");
+                imageId=Files.readString(file("image.id")).trim();
+                verifyImage(imageId,d);
+            }
+            files.bytes(file("image.id"),imageId.getBytes(StandardCharsets.UTF_8));
+            var artifact=files.mapper.createObjectNode();
+            artifact.put("modelId",d.modelId());artifact.put("technology",d.technology().name());
+            artifact.put("version",d.version());artifact.put("launch",d.launch());artifact.put("imageId",imageId);
+            if(model.getLanguage()==ModelLanguage.UNITY) {
+                artifact.put("buildId",files.read(manifest(d)).path("buildId").asText());
+                artifact.put("manifestSha256",UnityModelExecutor.hash(manifest(d)));
+                files.bytes(file("model-api-build.json"),Files.readAllBytes(manifest(d)));
+            }
+            files.write(file("artifact.json"),artifact);
+            return imageId;
+        }
         JsonNode run() throws Exception {
             ctx.stage("BUILDING");
             validatePackage(model);
-            Path root=paths.getProjectRoot().toAbsolutePath().normalize();
-            Path iid=file("image.id");
-            String dockerfile="models/"+model.getModelPath()+"/Dockerfile.api";
-            int code=command(List.of("docker","build","--iidfile",iid.toString(),"-f",dockerfile,
-                "-t","skif-model-api:exp-"+ctx.experimentId+"-"+model.getOrder(),root.toString()),file("build.log"),true);
-            if (code!=0) throw new IOException("BUILD_FAILED: exit="+code+"; see build.log");
+            String imageId=prepareImage();
             ctx.stage("STARTING_CONTAINER");
             // Known unique name also allows cleanup if cancellation races Docker create.
             created=true;
             docker(false,"create","--init","--restart=no","--name",name,"--label",
-                "skif.supervisor.experiment="+ctx.experimentId,"-p","127.0.0.1::8080",Files.readString(iid).trim());
+                "skif.supervisor.experiment="+ctx.experimentId,"-p","127.0.0.1::8080",imageId);
             ctx.check();
             docker(true,"start",name);
             base="http://"+docker(true,"port",name,"8080/tcp");
@@ -159,7 +249,14 @@ public abstract class AbstractDockerModelExecutor implements ModelExecutor {
             boolean ready=false;
             while (System.nanoTime()<deadline) {
                 ctx.check();
-                try { if (get("/readiness").path("ready").asBoolean()) {ready=true;break;} }
+                try {
+                    JsonNode response=get("/readiness");
+                    if (response.path("ready").asBoolean()) {
+                        if(model.getLanguage()==ModelLanguage.UNITY && !model.getModelId().equals(response.path("modelId").asText()))
+                            throw new IllegalStateException("IMAGE_INCOMPATIBLE: readiness modelId mismatch");
+                        files.write(file("readiness.json"),response);ready=true;break;
+                    }
+                }
                 catch (IOException error) {
                     if (error.getMessage().startsWith("CONTAINER_EXITED")) throw error;
                     files.write(file("readiness-error.json"),Map.of("error",error.getMessage()));
@@ -176,7 +273,7 @@ public abstract class AbstractDockerModelExecutor implements ModelExecutor {
             long started=System.nanoTime(); boolean warned=false;
             while (true) {
                 ctx.check();
-                JsonNode state=get(runPath()); files.write(file("model-status.json"),state);
+                JsonNode state=get(runPath()); saveState(state);
                 if (!runId.equals(state.path("runId").asText())) throw new IOException("MODEL_PROTOCOL_ERROR: runId mismatch");
                 collect();
                 String value=state.path("status").asText();

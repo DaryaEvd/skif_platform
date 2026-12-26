@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "Supervisor / real Unity model_05",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run only Live demonstration folder with Runner delay 250ms. Start saves experimentId and clears cursor. All calculation requests go through Java Supervisor. Diagnostics Cancel is separate."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18090"
+    },
+    {
+      "key": "experimentId",
+      "value": ""
+    },
+    {
+      "key": "order",
+      "value": "1"
+    },
+    {
+      "key": "after",
+      "value": "0"
+    },
+    {
+      "key": "modelStatus",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Live demonstration",
+      "item": [
+        {
+          "name": "01 Supervisor ready / example",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/example/unity"
+          }
+        },
+        {
+          "name": "02 Start experiment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/experiments/start",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"experimentName\": \"model_05 live Phi 90 degrees\",\n  \"models\": [\n    {\n      \"modelId\": \"model_05\",\n      \"name\": \"Unity diffractometer Phi\",\n      \"order\": 1,\n      \"parameters\": {\n        \"angleDeg\": 90,\n        \"speedDegPerSec\": 4.5\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Accepted', () => pm.response.to.have.status(202));",
+                  "if (pm.response.code === 202) {",
+                  "  pm.collectionVariables.set('experimentId', pm.response.json().experimentId);",
+                  "  pm.collectionVariables.set('after', '0');",
+                  "  pm.collectionVariables.set('modelStatus', 'PENDING');",
+                  "} else { pm.execution.setNextRequest(null); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Current Phi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/state"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('State accessible', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const s = pm.response.json();",
+                  "  pm.collectionVariables.set('modelStatus', s.status);",
+                  "  console.log('Actual Phi', s.receivedAt, s.runId, s.accumulatedRotationDeg, s.localOrientation);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 New publications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/publications/page?after={{after}}&limit=100"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Page accessible', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const p = pm.response.json();",
+                  "  pm.collectionVariables.set('after', p.nextAfter);",
+                  "  console.log('Publications', p.runId, p.items);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Experiment status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status accessible', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "  const s = pm.response.json();",
+                  "  if (s.status === 'RUNNING' || s.status === 'CANCELLING') {",
+                  "    pm.execution.setNextRequest('03 Current Phi');",
+                  "  } else if (s.status !== 'COMPLETED') {",
+                  "    console.error('Experiment did not complete', s);",
+                  "    pm.execution.setNextRequest(null);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Final result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/result"
+          }
+        },
+        {
+          "name": "07 Result metadata",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/results"
+          }
+        },
+        {
+          "name": "08 State after cleanup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/state"
+          }
+        },
+        {
+          "name": "09 All publications NDJSON",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/publications"
+          }
+        },
+        {
+          "name": "10 Model logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/logs"
+          }
+        },
+        {
+          "name": "11 Experiment logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/logs?after=0&limit=100"
+          }
+        },
+        {
+          "name": "12 Saved configuration",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/configuration"
+          }
+        },
+        {
+          "name": "13 Actual model request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/models/{{order}}/request"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnostics (manual only)",
+      "item": [
+        {
+          "name": "Cancel current experiment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/experiments/{{experimentId}}/cancel"
+          }
+        }
+      ]
+    }
+  ]
+}

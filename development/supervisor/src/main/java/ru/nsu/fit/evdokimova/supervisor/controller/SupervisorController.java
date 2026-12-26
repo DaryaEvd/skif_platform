@@ -66,11 +66,20 @@ public class SupervisorController {
     }
     @GetMapping(value="/{id}/models/{order}/logs",produces="application/x-ndjson") @Operation(summary="Сохранённые логи вычислительной модели")
     public Resource modelLogs(@PathVariable long id,@PathVariable int order) throws IOException {
-        return new FileSystemResource(experimentService.modelFile(id,order,"logs.jsonl"));
+        return files.journalResource(experimentService.modelFile(id,order,"logs.jsonl"));
     }
     @GetMapping(value="/{id}/models/{order}/publications",produces="application/x-ndjson") @Operation(summary="Сохранённые промежуточные публикации модели")
     public Resource publications(@PathVariable long id,@PathVariable int order) throws IOException {
-        return new FileSystemResource(experimentService.modelFile(id,order,"publications.jsonl"));
+        return files.journalResource(experimentService.modelFile(id,order,"publications.jsonl"));
+    }
+    @GetMapping("/{id}/models/{order}/state")
+    public JsonNode state(@PathVariable long id,@PathVariable int order) throws IOException {
+        return experimentService.modelState(id,order);
+    }
+    @GetMapping("/{id}/models/{order}/publications/page")
+    public Map<String,Object> publicationPage(@PathVariable long id,@PathVariable int order,
+            @RequestParam(defaultValue="0") long after,@RequestParam(defaultValue="100") int limit) throws IOException {
+        return experimentService.publicationPage(id,order,after,limit);
     }
     @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
     public ResponseEntity<Map<String,String>> httpError(org.springframework.web.server.ResponseStatusException e) {

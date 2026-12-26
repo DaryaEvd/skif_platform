@@ -43,8 +43,8 @@ for mode in ('success','cancel'):
     assert not subprocess.check_output(['docker','ps','-aq','--filter',f'label=skif.supervisor.experiment={identifier}'],text=True).strip()
     if mode=='success':
         result=call('GET',f'/api/experiments/{identifier}/models/1/result',file=folder/'result.json')
-        assert result['angleDeg']==15.5 and result['speedDegPerSec']==7.75
-        assert abs(result['accumulatedRotationDeg']-15.5)<=.01
+        assert result['angleDeg']==request['models'][0]['parameters']['angleDeg'] and result['speedDegPerSec']==request['models'][0]['parameters']['speedDegPerSec']
+        assert abs(result['accumulatedRotationDeg']-result['angleDeg'])<=.01
         entries=call('GET',f'/api/experiments/{identifier}/results',file=folder/'results.json')
         assert call('GET',entries[0]['resultUrl'])==result
         print('Unity via Java PASS',identifier,result,flush=True)

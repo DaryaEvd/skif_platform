@@ -156,7 +156,7 @@ stop/kill. CANCELLED подтверждается после остановки 
 events.log и models/<order>/: parameters.json, request.json, model-status.json,
 result.json, metadata.json, logs.jsonl, publications.jsonl, build.log,
 container.json, docker-commands.log, cleanup.json и диагностическая копия файлов
-обёртки wrapper-files/. Пустая история публикаций нормальна: модели их не генерируют.
+обёртки wrapper-files/. У прежних Python/C история публикаций пуста; model_05 публикует Phi во время движения.
 После удаления контейнеров HTTP-операции читают сохранённые данные с диска.
 Статические параметры по умолчанию сохранены, теперь выбираются по language,
 а не по порядковому номеру; ручной parameters имеет приоритет, кроме явно связанных энергий.
@@ -165,8 +165,9 @@ container.json, docker-commands.log, cleanup.json и диагностическ�
 Изменения контракта: успешная регистрация теперь 202 вместо синхронного 200;
 неверная конфигурация — 400, второй активный эксперимент — 409. Ошибки вычисления
 после регистрации выдаются через статус, а не ответом исходного POST.
-modelPath поддерживает существующие model_01 для PYTHON и model_02 для C;
-version и modelId остаются метаданными конфигурации. Ранее не реализованные
+modelId выбирает запись серверного `model-catalog.json`; version проверяется на соответствие.
+modelPath — необязательное устаревшее утверждение из каталога, не путь для запуска.
+Идентификаторы python/c используют закреплённые исторические Docker-образы; это не нынешние Unity model_01/model_02. Ранее не реализованные
 JAVA/CPP/CSHARP явно отклоняются. Одномодельные Python/C-запуски также поддерживаются;
 для отдельной C можно задавать статические E_start/E_end. Связь действует только
 при непосредственном переходе PYTHON → C.
@@ -181,162 +182,54 @@ JAVA/CPP/CSHARP явно отклоняются. Одномодельные Pyth
 Большой JSON C проверяется в памяти; журналы пока не рассчитаны на неограниченный объём.
 
 
-## Unity: подготовка Linux Dedicated Server
+## Unity model_05 через Supervisor
 
-Проект: `models/model_03`, Editor **6000.5.5f1 (d16e074b49fd)**. Нужен модуль
-**Linux Dedicated Server Build Support**, x86_64/Mono. Сцена —
-`Assets/Scenes/SampleScene.unity`. Из корня supervisor:
+Настоящий дифрактометр находится в `models/model_05`. Технология UNITY больше не
+означает каталог model_03. Подготовленная DedicatedServer-сборка проверяется по
+manifest и хэшам; Supervisor использует совместимый `skif-model-05:local` либо
+собирает образ из проверенного артефакта. Unity Editor из Java не запускается.
 
-```bash
-mkdir -p test-results/unity-build
-UNITY_MODEL_BUILD_DIR="$PWD/models/model_03/Builds/ModelApi" \
-"$HOME/Unity/Hub/Editor/6000.5.5f1/Editor/Unity" \
-  -batchmode -nographics -quit -projectPath "$PWD/models/model_03" \
-  -executeMethod BuildModelApi.Linux -logFile "$PWD/test-results/unity-build/editor.log"
-```
-
-Если Editor установлен иначе, измените только путь к Editor. Команда запускает
-нашу функцию сборки: Linux x86_64, **StandaloneBuildSubtarget.Server**, исходная
-SampleScene, без Development Build. Обычный Linux Player в этом окружении падал
-без window backend; конечная Dedicated Server сборка проверена без DISPLAY,
-Xvfb и GPU. Исходная сцена и Canvas не удаляются.
-
-Выход — **полностью** `models/model_03/Builds/ModelApi/`: `model.x86_64`,
-`UnityPlayer.so`, `model_Data/` с Managed, MonoBleedingEdge, сценой, ресурсами и
-плагинами, а также остальные файлы, созданные Unity. Не копируйте один executable.
-Файл `model-api-build.json` создаётся функцией после успешной сборки: содержит
-версию, subtarget и SHA-256 исходников/файлов сборки. Ручного File → Build без
-этой функции недостаточно: нужен манифест. При отсутствии Editor/модуля сначала
-установите указанную версию с Linux Dedicated Server поддержкой, затем выполните
-команду. Старый `docker-build/mybuild` для нового API не подходит.
-
-**Java не запускает Unity Editor**. Она проверяет манифест и упаковывает уже
-готовый каталог через `models/model_03/Dockerfile.api`. После изменения C# или
-сцены повторите сборку: устаревший артефакт отклоняется с UNITY_BUILD_STALE.
-Не запускайте эксперимент одновременно с пересборкой артефакта.
-
-## Unity через тот же Swagger
-
-Запуск Java остаётся тем же, Swagger — **http://localhost:18090/swagger-ui/index.html**.
-Откройте POST `/api/experiments/start` и выберите в Examples
-**«Unity: относительный Phi»**. Это отдельный эксперимент; не добавляйте к нему
-Python/C. Пример также доступен через GET `/api/experiments/example/unity`
-и файл `src/main/resources/examples/unity-phi.json`:
-
-```json
-{
-  "experimentName": "Unity: finite fractional relative Phi",
-  "models": [
-    {
-      "modelId": "unity-phi",
-      "name": "Unity Phi",
-      "order": 1,
-      "version": "phi-relative-v1",
-      "language": "UNITY",
-      "modelPath": "model_03",
-      "parameters": {
-        "angleDeg": 15.5,
-        "speedDegPerSec": 7.75
-      }
-    }
-  ]
-}
-```
-
-После 202 используйте существующие операции:
-
-- GET `/api/experiments/{id}/status` — стадии и статус модели;
-- GET `/api/experiments/{id}/models/1/publications` — реальные промежуточные
-  снимки в NDJSON, доступны во время движения и после очистки контейнера;
-- GET `/api/experiments/{id}/results` — метаданные и стабильная ссылка;
-- GET `/api/experiments/{id}/models/1/result` — итог после COMPLETED;
-- GET `/api/experiments/{id}/models/1/logs` — журнал модели;
-- POST `/api/experiments/{id}/cancel` — отмена, затем опрос до CANCELLED.
+- [Ручной запуск: Ubuntu, IntelliJ IDEA, Docker, Postman](docs/supervisor_model_05_manual_demo.md)
+- [Архитектура, контракт API и реальные результаты](docs/supervisor_model_05_integration.md)
+- [Коллекция Postman](docs/Supervisor_model_05.postman_collection.json)
 
 ```bash
-curl --fail-with-body -sS -H 'Content-Type: application/json' \
+python3 scripts/model_05/verify-build.py
+./gradlew test bootJar
+java -jar build/libs/supervisor-0.0.1-SNAPSHOT.jar --server.port=18090
+```
+
+Из другого терминала:
+
+```bash
+curl -fsS -H 'Content-Type: application/json' \
   --data-binary @src/main/resources/examples/unity-phi.json \
   http://localhost:18090/api/experiments/start
-# Подставьте experimentId из ответа:
+# experimentId из ответа, например:
 ID=123
+curl -fsS "http://localhost:18090/api/experiments/$ID/models/1/state"
+curl -fsS "http://localhost:18090/api/experiments/$ID/models/1/publications/page?after=0&limit=10"
 curl -fsS "http://localhost:18090/api/experiments/$ID/status"
-curl -fsS "http://localhost:18090/api/experiments/$ID/models/1/publications"
-# Только после COMPLETED:
-curl -fS "http://localhost:18090/api/experiments/$ID/models/1/result" -o /tmp/unity-result.json
+# После COMPLETED (модель SUCCEEDED):
+curl -fsS "http://localhost:18090/api/experiments/$ID/models/1/result"
 ```
 
-### Параметры, результат и пределы
-
-| Внешний параметр | Поля существующей модели | Ограничение |
-|---|---|---|
-| angleDeg | PresrelativeMovePhi, relativeMovePhi | 0.01 < угол ≤ 360 градусов |
-| speedDegPerSec | PrespeedPhi, speedPhi | 0 < скорость ≤ 36 градусов за секунду модельного времени |
-
-Применяются только эти параметры; лишние поля отклоняются. Числа конечные,
-представимые положительным float32 в модели. Поля скорости Phi переведены с int
-на float; новый API не вызывает прежние методы с приведением к int. Обычные UI
-команды продолжают работать в интерактивном режиме. Нижняя граница угла связана
-с существующим допуском окончания 0.01°, чтобы не принимать заведомо нулевое движение.
-Для значений у границы учитывайте точность float32; используйте нормальные для
-модели масштабы, как в готовом примере.
-
-В контейнере включается явный режим MODEL_SERVER_MODE=1 / -modelApi. Сначала
-неподвижна исходная сцена, без reset ориентации к identity. UI не вмешивается,
-другие режимы движения выключены. Пассивные Rigidbody становятся kinematic,
-чтобы физика не сдвигала исходное состояние. Это кинематический сценарий Phi:
-исходная положительная ветвь Phi не учитывала столкновения; здесь также не
-вычисляются столкновения, интенсивности или результат дифракции.
-
-Итог содержит angleDeg, speedDegPerSec, initialLocalOrientation и
-finalLocalOrientation (локальные единичные кватернионы **x,y,z,w**),
-accumulatedRotationDeg, remainingAngleDeg, toleranceDeg, orientationErrorDeg,
-modelElapsedSeconds и realElapsedSeconds. Поворот положительный вокруг собственной
-локальной X, то есть `initial * rotationX`. q и -q означают одну ориентацию.
-Остаток может быть слегка отрицательным из-за float32, его модуль проверяется.
-
-Для 15.5° / 7.75°/с ожидайте накопленный угол около **15.5°** с остатком не больше
-**0.01°**, конечную ориентацию initial * rotationX(15.5°), длительность около двух
-секунд модельного времени. Это ориентир, а не вычисляемая вместо движения формула.
-Модель реально выполняет кадры Transform.Rotate; накопление измеряется по
-последовательным относительным кватернионам, включая переход через 360°.
-Время модели суммируется из Time.deltaTime; реальное время измеряется Stopwatch.
-Существующий дополнительный кадр сброса флага входит в длительность. Фиксированный
-шаг не вводился, детерминированность и точное совпадение времён не заявляются.
-
-Публикации содержат seq, publishedAt (UTC), values.modelElapsedSeconds,
-realElapsedSeconds, localOrientation, accumulatedRotationDeg и remainingAngleDeg.
-Обычные снимки публикуются не чаще 4 раз/с реального времени, плюс начальный и
-терминальный снимок. Это измеренные состояния, не прогноз и не проценты.
-
-API Unity реализует тот же `/api/v1`, что Python/C: readiness, runs, status,
-cancel, publications, result/metadata, result, logs. HTTP-команды исполняются
-через очередь главного потока, фоновые HTTP-обработчики не читают Transform.
-Повтор того же JSON/runId безопасен, другой runId требует нового контейнера.
-Отмена выключает флаги движения и даёт CANCELLED, а не паузу Time.timeScale.
-После CANCELLED движение не продолжается и SUCCEEDED не появляется.
-Существующий `/api/scanner` остаётся для интерактивного режима; в серверном
-режиме его POST отклоняется с 409, чтобы не менять движение и параметры.
-
-### Реальные проверки Unity
-
-После сборки артефакта, из корня supervisor:
+Пример `/api/experiments/example/unity` запускает 90° при 4.5°/с, около 20 секунд.
+Состояние содержит фактический локальный кватернион Phi, накопленный/оставшийся
+угол и оба времени. Последний снимок сохраняется после удаления контейнера.
+`lastPublicationSeq` нумерует публикации, а не кадровые состояния. Предыдущий
+NDJSON endpoint `/publications` сохранён; `/publications/page` поддерживает курсор.
 
 ```bash
-docker build -f models/model_03/Dockerfile.api -t skif-model-unity-api:test .
-python3 scripts/test-unity-docker.py test-results/unity-direct-new
-# При работающем Java-супервизоре, выберите новый каталог:
-python3 scripts/test-unity-supervisor.py http://localhost:18090 test-results/unity-java-new
+python3 scripts/test-supervisor-model-05.py http://localhost:18090 test-results/model05-new
+python3 scripts/test-unity-supervisor.py http://localhost:18090 test-results/unity-regression-new
 ```
 
-Первый скрипт проверяет новые контейнеры: дробный поворот, 360°, отмену, неверные
-параметры, повтор POST и публикации; сохраняет диагностику перед очисткой своих
-контейнеров. Второй запускает Unity через Java и проверяет публикации во время
-движения, результат после удаления контейнера и отмену. Не используйте существующий
-каталог доказательств для нового прогона. При сбое Java-теста смотрите сохранённую
-registration.json и отмените свой активный эксперимент через API.
-
-[Фактический отчёт Unity](docs/UNITY-VERIFICATION.md). Цепочка Python → C остаётся
-отдельным примером и проверяется прежним scripts/test-supervisor-integration.py.
+Первый тест выполняет два настоящих запуска через Supervisor, сохраняет все
+HTTP-ответы и требует минимум пять разных live-состояний и публикаций. Второй
+проверяет успешный запуск и отмену. Каталоги результатов должны быть новыми.
+Исторический отчёт [UNITY-VERIFICATION.md](docs/UNITY-VERIFICATION.md) описывает
+прежнее размещение артефакта; текущие инструкции находятся по ссылкам выше.
 
 ## Автоматическая сквозная проверка
 

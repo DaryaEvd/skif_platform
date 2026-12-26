@@ -12,7 +12,7 @@ import java.util.*;
 
 @Component
 public class UnityModelExecutor extends AbstractDockerModelExecutor {
-    public UnityModelExecutor(MainPaths paths,ExperimentFiles files) {super(paths,files);}
+    public UnityModelExecutor(MainPaths paths,ExperimentFiles files,ModelCatalog catalog) {super(paths,files,catalog);}
     @Override public boolean supports(ModelLanguage language) {return language==ModelLanguage.UNITY;}
     public static void validateParameters(Map<String,Object> params) {
         if(!params.keySet().equals(Set.of("angleDeg","speedDegPerSec")))
@@ -26,7 +26,7 @@ public class UnityModelExecutor extends AbstractDockerModelExecutor {
         if(angle<=0.01 || angle>360 || speed<=0 || speed>36)
             throw new IllegalArgumentException("Unity: 0.01 < angleDeg <= 360; 0 < speedDegPerSec <= 36");
     }
-    private static String hash(Path path) throws Exception {
+    public static String hash(Path path) throws Exception {
         MessageDigest digest=MessageDigest.getInstance("SHA-256");
         try(InputStream stream=Files.newInputStream(path)) {byte[] buffer=new byte[65536];int n;while((n=stream.read(buffer))!=-1)digest.update(buffer,0,n);}
         return HexFormat.of().formatHex(digest.digest());
@@ -37,17 +37,37 @@ public class UnityModelExecutor extends AbstractDockerModelExecutor {
         return path;
     }
     @Override protected void validatePackage(ModelRequest model) throws Exception {
-        Path project=paths.getProjectRoot().toAbsolutePath().normalize().resolve("models/model_03");
-        Path build=project.resolve("Builds/ModelApi");Path manifest=build.resolve("model-api-build.json");
+        var definition=catalog.get(model.getModelId());
+        Path project=paths.getProjectRoot().toAbsolutePath().normalize().resolve(definition.sourceRoot());
+        Path build=project.resolve(definition.buildDirectory());Path manifest=build.resolve("model-api-build.json");
         if(!Files.isRegularFile(manifest)) throw new IOException("UNITY_BUILD_MISSING: build Linux with BuildModelApi.Linux; see README");
         JsonNode data=files.read(manifest);
-        if(!data.path("scenario").asText().equals("phi-relative-v1") || !data.path("unityVersion").asText().equals("6000.5.5f1") || !data.path("subtarget").asText().equals("DedicatedServer"))
+        if(!data.path("modelId").asText().equals(definition.modelId()) || data.path("buildId").asText().isBlank() || !data.path("scenario").asText().equals(definition.scenario()) || !data.path("unityVersion").asText().equals(definition.unityVersion()) || !data.path("subtarget").asText().equals("DedicatedServer"))
             throw new IOException("UNITY_BUILD_INVALID: scenario or Editor version mismatch");
         JsonNode sources=data.path("sources"),binaries=data.path("files");
         for(String required:List.of("Assets/Object/Script/UnityModelApi.cs","Assets/Object/Script/UnityServerMode.cs","Assets/Object/Script/UnityHttpServer.cs","Assets/Object/Script/MoveObj.cs","Assets/Object/Script/NewMoveComponent.cs","Assets/Object/Script/RayTarget.cs","Assets/Scenes/SampleScene.unity","Assets/Editor/BuildModelApi.cs"))
             if(!sources.has(required)) throw new IOException("UNITY_BUILD_INVALID: source manifest missing "+required);
         for(String required:List.of("model.x86_64","UnityPlayer.so","model_Data/Managed/Assembly-CSharp.dll"))
             if(!binaries.has(required)) throw new IOException("UNITY_BUILD_INVALID: binary manifest missing "+required);
+        Set<String> actualSources=new HashSet<>();
+        for(String folder:List.of("Assets","ProjectSettings")) {
+            try(var walk=Files.walk(project.resolve(folder))) {
+                walk.filter(Files::isRegularFile).forEach(p->actualSources.add(project.relativize(p).toString()));
+            }
+        }
+        try(var walk=Files.list(project.resolve("Packages"))) {
+            walk.filter(p->p.toString().endsWith(".json")).filter(Files::isRegularFile)
+                .forEach(p->actualSources.add(project.relativize(p).toString()));
+        }
+        Set<String> actualFiles=new HashSet<>();
+        try(var walk=Files.walk(build)) {
+            walk.filter(Files::isRegularFile).filter(p->!p.equals(manifest))
+                .forEach(p->actualFiles.add(build.relativize(p).toString()));
+        }
+        Set<String> sourceNames=new HashSet<>(),binaryNames=new HashSet<>();
+        sources.fieldNames().forEachRemaining(sourceNames::add);binaries.fieldNames().forEachRemaining(binaryNames::add);
+        if(!actualSources.equals(sourceNames) || !actualFiles.equals(binaryNames))
+            throw new IOException("UNITY_BUILD_INVALID: source or binary file set changed");
         for(var entry:sources.properties()) if(!hash(within(project,entry.getKey())).equals(entry.getValue().asText()))
             throw new IOException("UNITY_BUILD_STALE: rebuild after changing "+entry.getKey());
         for(var entry:binaries.properties()) if(!hash(within(build,entry.getKey())).equals(entry.getValue().asText()))

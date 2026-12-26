@@ -21,6 +21,7 @@ public class ExperimentService {
     private final StartJsonFactory factory;
     private final ModelExecutorRegistry registry;
     private final ExperimentFiles files;
+    private final ModelCatalog catalog;
     private final ExecutorService worker=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"experiment-worker");t.setDaemon(true);return t;});
     private final Map<Long,Run> runs=new HashMap<>();
     private Run active;
@@ -33,8 +34,8 @@ public class ExperimentService {
         volatile ModelRunContext context;
         Run(RequestExperimentFromClient config,Path directory) {this.config=config;this.directory=directory;}
     }
-    public ExperimentService(StartJsonFactory factory,ModelExecutorRegistry registry,ExperimentFiles files) throws IOException {
-        this.factory=factory;this.registry=registry;this.files=files;
+    public ExperimentService(StartJsonFactory factory,ModelExecutorRegistry registry,ExperimentFiles files,ModelCatalog catalog) throws IOException {
+        this.catalog=catalog;this.factory=factory;this.registry=registry;this.files=files;
         // No resumption: mark interrupted histories explicitly instead of displaying eternal RUNNING.
         try(var dirs=Files.list(files.root)) {
             for(Path dir:dirs.filter(Files::isDirectory).toList()) {
@@ -83,6 +84,10 @@ public class ExperimentService {
     private void validate(RequestExperimentFromClient request) {
         if(request==null || request.getExperimentName()==null || request.getExperimentName().isBlank()
             || request.getModels()==null || request.getModels().isEmpty()) throw new IllegalArgumentException("experimentName and nonempty models required");
+        for(ModelRequest model:request.getModels()) {
+            if(model==null) throw new IllegalArgumentException("Null model");
+            catalog.resolve(model);
+        }
         boolean unity=request.getModels().stream().anyMatch(m->m!=null && m.getLanguage()==ModelLanguage.UNITY);
         if(unity && request.getModels().size()!=1) throw new IllegalArgumentException("Unity is supported only as a separate one-model experiment");
         Set<Integer> orders=new HashSet<>();Set<String> ids=new HashSet<>();
@@ -92,10 +97,7 @@ public class ExperimentService {
                || model.getName()==null || model.getParameters()==null) throw new IllegalArgumentException("Each model needs unique modelId/order, name and parameters");
             if(model.getLanguage()!=ModelLanguage.PYTHON && model.getLanguage()!=ModelLanguage.C && model.getLanguage()!=ModelLanguage.UNITY)
                 throw new IllegalArgumentException("Only PYTHON, C and separate UNITY are supported");
-            String expected=switch(model.getLanguage()) {case PYTHON -> "model_01";case UNITY -> "model_03";default -> "model_02";};
             if(model.getLanguage()==ModelLanguage.UNITY) UnityModelExecutor.validateParameters(model.getParameters());
-            if(model.getModelPath()==null || !model.getModelPath().toString().equals(expected))
-                throw new IllegalArgumentException("modelPath must be "+expected+" for "+model.getLanguage());
         }
         var ordered=request.getModels().stream().sorted(Comparator.comparingInt(ModelRequest::getOrder)).toList();
         for(int i=1;i<ordered.size();i++) {
@@ -185,6 +187,36 @@ public class ExperimentService {
         Path path=files.experiment(id).resolve("models/"+order+"/"+file);
         if(!Files.exists(path)) throw new ResponseStatusException(HttpStatus.CONFLICT,"Data not available yet; inspect experiment status");
         return path;
+    }
+    public JsonNode modelState(long id,int order) throws IOException {
+        var ms=status(id).getModelStatuses().get(order);
+        if(ms==null) throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Model order not found");
+        var result=files.mapper.createObjectNode();
+        result.put("experimentId",id);result.put("runId",ms.getRunId());result.put("modelId",ms.getModelId());
+        result.put("status",ms.getStatus());result.put("stage",ms.getStage());
+        result.put("error",ms.getErrorMessage());
+        Path path=files.experiment(id).resolve("models/"+order+"/model-status.json");
+        JsonNode saved=Files.exists(path)?files.read(path):files.mapper.createObjectNode();
+        result.put("stateAvailable",saved.path("snapshot").isObject());
+        result.set("modelStatus",saved.path("status").isMissingNode()?files.mapper.nullNode():saved.get("status"));
+        // Terminal Supervisor failure must not be hidden by an older RUNNING model snapshot.
+        if(!Set.of("FAILED","CANCELLED","SKIPPED").contains(ms.getStatus()) && saved.has("status"))
+            result.set("status",saved.get("status"));
+        for(String key:List.of("receivedAt","lastPublicationSeq"))
+            result.set(key,saved.has(key)?saved.get(key):files.mapper.nullNode());
+        JsonNode snapshot=saved.path("snapshot");
+        for(String key:List.of("modelElapsedSeconds","realElapsedSeconds","localOrientation","accumulatedRotationDeg","remainingAngleDeg"))
+            result.set(key,snapshot.has(key)?snapshot.get(key):files.mapper.nullNode());
+        return result;
+    }
+    public Map<String,Object> publicationPage(long id,int order,long after,int limit) throws IOException {
+        if(after<0 || limit<1 || limit>1000) throw new IllegalArgumentException("after >= 0 and limit 1..1000 required");
+        var ms=status(id).getModelStatuses().get(order);
+        if(ms==null) throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Model order not found");
+        var page=files.page(files.experiment(id).resolve("models/"+order+"/publications.jsonl"),after,limit);
+        return Map.of("experimentId",id,"runId",ms.getRunId(),"modelId",ms.getModelId(),
+            "items",page.items(),"nextAfter",page.nextAfter(),"hasMore",page.hasMore(),
+            "closed",Set.of("SUCCEEDED","FAILED","CANCELLED","SKIPPED").contains(ms.getStatus()));
     }
     public List<JsonNode> results(long id) throws IOException {
         var result=new ArrayList<JsonNode>();
